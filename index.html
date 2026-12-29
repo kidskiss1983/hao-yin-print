@@ -426,9 +426,8 @@
             <li>陶瓷圓形：直徑約 10.3cm，圖檔至少約 1220×1220px</li>
             <li>硅藻土圓形：直徑約 10cm，圖檔至少約 1200×1200px</li>
             <li>硅藻土方形：邊長約 10cm（約 10×10cm），圖檔至少約 1200×1200px</li>
-            <li>造型杯墊：最寬處約 10cm（約 10×10cm），圖檔至少約 1200×1200px</li>
             <li>吸水紙圓形：直徑約 10cm（10×10cm），圖檔至少約 1200×1200px</li>
-            <li>以上為約值（300dpi 換算），實際以實品為準；圓形／造型四角會被裁掉，主體放中間，重要文字距邊留安全距離</li>
+            <li>以上為約值（300dpi 換算），實際以實品為準；圓形四角會被裁掉，主體放中間，重要文字距邊留安全距離</li>
           </ul>
         </div>
         <div class="cond">
@@ -552,13 +551,12 @@
     {id:"ceramic",       name:"陶瓷圓形",       unitCost:100, unit:"個", shape:"circle", sizeCm:10.3, sizeLabel:"直徑約 10.3cm", px:1220, note:"吸水、質感好"},
     {id:"diatom-round",  name:"硅藻土圓形",     unitCost:120, unit:"個", shape:"circle", sizeCm:10,   sizeLabel:"直徑約 10cm",   px:1200, note:"強力吸水速乾"},
     {id:"diatom-square", name:"硅藻土方形",     unitCost:120, unit:"個", shape:"square", sizeCm:10,   sizeLabel:"邊長約 10cm（約 10×10cm）", px:1200, note:"強力吸水速乾"},
-    {id:"shaped",        name:"造型杯墊",       unitCost:150, unit:"個", shape:"blob",   sizeCm:10,   sizeLabel:"最寬處約 10cm（約 10×10cm）", px:1200, note:"特殊造型，吸睛"},
     {id:"paper",         name:"吸水紙圓形",     unitCost:190, unit:"組", shape:"circle", sizeCm:10,   sizeLabel:"直徑約 10cm（10×10cm）", px:1200, note:"1 組 10 個，活動贈品"}
   ];
   var PRODUCTS = {
     card:    {name:"名片",     margin:0.30, minProfit:50, mock:"mock-card",    tagline:"成品 90×54・出血 92×56mm", specSub:"名片成品 90×54mm、出血尺寸 92×56mm，2 盒起印（一級卡 3 盒起），1 盒 100 張。交期約 2 天，急件另計（送出後先確認）。選紙材、單雙面與盒數，價格即時更新。"},
     large:   {name:"大圖輸出", margin:0.30, minProfit:100, mock:"mock-poster",  tagline:"海報・布條・背板",     specSub:"海報與大圖交期約 2 天。依面積計價：1 才約 30×30cm，不足 1 才以 1 才計，每件最低消費 NT$200。"},
-    coaster: {name:"客製杯墊", margin:0.50, minProfit:100, mock:"mock-coaster", tagline:"約 10–10.3cm・多款可選", specSub:"把照片或 Logo 印上杯墊，1 個就能做，送禮、店家周邊都適合。尺寸：陶瓷圓形直徑約 10.3cm、硅藻土圓形直徑約 10cm、硅藻土方形邊長約 10cm、造型最寬處約 10cm、吸水紙圓形直徑約 10cm（10×10cm）（尺寸為約值，以實品為準）。"}
+    coaster: {name:"客製杯墊", margin:0.50, minProfit:100, mock:"mock-coaster", tagline:"約 10–10.3cm・多款可選", specSub:"把照片或 Logo 印上杯墊，1 個就能做，送禮、店家周邊都適合。尺寸：陶瓷圓形直徑約 10.3cm、硅藻土圓形直徑約 10cm、硅藻土方形邊長約 10cm、吸水紙圓形直徑約 10cm（10×10cm）（尺寸為約值，以實品為準）。"}
   };
   var SHIPPING = [
     {id:"store",    name:"店到店取貨（7-11／全家）", fee:60,  from:false},
@@ -867,7 +865,7 @@
       var ct2 = findById(COASTER_TYPES, state.coaster.type);
       frame.style.maxWidth = Math.round(ct2.sizeCm * 29) + "px";
       var shape = ct2.shape;
-      frame.style.borderRadius = shape==="circle" ? "50%" : (shape==="blob" ? "38% 62% 55% 45% / 45% 40% 60% 55%" : "14px");
+      frame.style.borderRadius = shape==="circle" ? "50%" : "14px";
     } else {
       frame.style.maxWidth = "";
       frame.style.borderRadius = state.product==="card" ? "10px" : "4px";
