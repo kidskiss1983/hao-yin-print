@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>好印工作室｜名片・大圖輸出・客製杯墊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f5; --surface:#ffffff; --surface2:#f6f9fb; --ink:#17212b; --muted:#5b6b78;
+    --line:#d8e1e8; --cyan:#0090c8; --cyan-dark:#00729e; --magenta:#d9046c; --yellow:#f2b705;
+    --ok:#0e7c4a; --ok-bg:#e6f5ec; --warn:#9a6200; --warn-bg:#fdf2d8; --bad:#b3261e; --bad-bg:#fdecea;
+    --shadow:0 10px 30px rgba(23,33,43,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161c; --surface:#1a232d; --surface2:#212d39; --ink:#edf3f8; --muted:#a7b6c2;
+      --line:#33424f; --cyan:#35b6e8; --cyan-dark:#35b6e8; --magenta:#ff5c9e; --yellow:#ffc61a;
+      --ok:#4cc38a; --ok-bg:#14301f; --warn:#f5c04e; --warn-bg:#3a2d0d; --bad:#ff8a80; --bad-bg:#3d1a17;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.55; -webkit-text-size-adjust:100%;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .cmyk{display:flex;height:8px}
+  .cmyk span{flex:1}
+  .cmyk .c{background:#00a3d9}.cmyk .m{background:#e6007e}.cmyk .y{background:#f5c400}.cmyk .k{background:#17212b}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  header.hero{padding:30px 0 8px}
+  .shop-name{font-size:15px;font-weight:900;letter-spacing:.35em;color:var(--magenta);margin:0 0 8px}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.18;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+  .hero h1 .hl{color:var(--cyan-dark)}
+  .hero p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero-points span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+  .hero-points b{color:var(--magenta)}
+  nav.steps{display:flex;gap:6px;margin:22px 0 4px;overflow:hidden}
+  nav.steps a{
+    flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 2px;min-height:44px;
+    display:flex;align-items:center;justify-content:center;gap:5px;
+  }
+  nav.steps a i{font-style:normal;background:var(--cyan);color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px;flex:none}
+  main.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;align-items:start}
+  @media (min-width:920px){
+    main.grid{grid-template-columns:minmax(0,1fr) 370px}
+    main.grid>section{grid-column:1}
+    aside.quote{grid-column:2;grid-row:1/span 6;position:sticky;top:16px}
+  }
+  section.card,aside.quote{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);
+  }
+  section.card h2{font-size:20px;margin:0 0 4px;font-weight:900;display:flex;align-items:center;gap:10px}
+  section.card h2 i{font-style:normal;background:var(--ink);color:var(--bg);border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-size:15px;flex:none}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .field-label{font-weight:700;font-size:15px;margin:18px 0 8px}
+  .field-label:first-of-type{margin-top:4px}
+  .field-label small{color:var(--muted);font-weight:400}
+
+  /* product picker */
+  .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .product{min-width:0}
+  @media (max-width:560px){
+    .products{gap:8px}
+    .product{padding:12px 8px;text-align:center}
+    .product .mock{height:46px;margin-bottom:6px}
+    .product .mock>*{transform:scale(.72)}
+    .product h3{font-size:14.5px;white-space:nowrap}
+    .product p{display:none}
+    .product .from{display:block;font-size:13.5px;margin-top:2px}
+    .product .from small{display:block;font-size:11px}
+  }
+  .product{
+    text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:16px;
+    padding:16px 14px;min-height:44px;width:100%;
+  }
+  .product[aria-pressed="true"]{border-color:var(--cyan);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 22%,transparent)}
+  .product .mock{height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .mock-card{width:96px;height:58px;background:linear-gradient(135deg,#fff 55%,#dff2fa);border:1px solid #c9d6df;border-radius:6px;box-shadow:5px 6px 0 rgba(23,33,43,.14);position:relative}
+  .mock-card::before{content:"";position:absolute;left:10px;top:12px;width:38px;height:7px;background:#17212b;border-radius:3px}
+  .mock-card::after{content:"";position:absolute;left:10px;top:27px;width:56px;height:5px;background:#9db4c2;border-radius:3px;box-shadow:0 10px 0 #c3d3dd}
+  .mock-poster{width:52px;height:64px;background:linear-gradient(160deg,#00a3d9,#00729e 60%,#e6007e 130%);border-radius:4px;position:relative;box-shadow:5px 6px 0 rgba(23,33,43,.14)}
+  .mock-poster::before{content:"";position:absolute;left:8px;right:8px;top:10px;height:8px;background:#fff;border-radius:3px}
+  .mock-poster::after{content:"";position:absolute;left:8px;bottom:10px;width:24px;height:5px;background:#f5c400;border-radius:3px}
+  .mock-coaster{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff,#ffe3ef 70%,#ffb9d4);border:1px solid #ecc3d4;box-shadow:5px 6px 0 rgba(23,33,43,.12);position:relative}
+  .mock-coaster::after{content:"";position:absolute;inset:15px;border-radius:50%;border:3px solid #e6007e;opacity:.55}
+  .product h3{margin:0 0 2px;font-size:17px;font-weight:900}
+  .product p{margin:0;color:var(--muted);font-size:13px}
+  .product .from{margin-top:8px;font-weight:900;color:var(--cyan-dark);font-size:15px}
+  .product .from small{color:var(--muted);font-weight:400}
+
+  /* option chips */
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .opt{
+    text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:12px;
+    padding:10px 12px;min-height:52px;width:100%;
+  }
+  .opt[aria-pressed="true"]{border-color:var(--cyan);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--cyan) 20%,transparent)}
+  .opt b{display:block;font-size:15px}
+  .opt span{font-size:12.5px;color:var(--muted)}
+  .opt .price{color:var(--cyan-dark);font-weight:700}
+  .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+  .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 6px;font-weight:700;min-height:44px;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(23,33,43,.14)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:130px}
+  label.fl{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  input[type="text"],input[type="tel"],input[type="email"],input[type="number"],select,textarea{
+    width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);
+    font-size:16px;min-height:48px;
+  }
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+  .stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .stepper button{width:52px;height:48px;border:0;background:var(--surface2);font-size:22px;font-weight:700;flex:none}
+  .stepper input{border:0;text-align:center;font-weight:900;font-size:18px;min-height:48px;padding:8px 2px}
+  .stepper input:focus{outline:none}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .checkline{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);cursor:pointer;min-height:48px}
+  .checkline input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--cyan)}
+  .checkline b{font-size:15px}
+  .checkline span{display:block;font-size:13px;color:var(--muted)}
+  .addons{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .preset{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;min-height:40px}
+  .preset:active{border-color:var(--cyan)}
+
+  /* preview */
+  .preview-stage{background:repeating-conic-gradient(var(--surface2) 0% 25%,var(--surface) 0% 50%) 0 0/22px 22px;border:1px dashed var(--line);border-radius:16px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .frame{position:relative;background:#fff;box-shadow:0 14px 34px rgba(23,33,43,.22);overflow:hidden;width:100%;max-width:520px}
+  .frame.coaster{max-width:300px}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .frame.contain img{object-fit:contain;background:#fff}
+  .frame .safe{position:absolute;inset:5%;border:1.5px dashed rgba(217,4,108,.75);border-radius:inherit;pointer-events:none}
+  .frame .safe::after{content:"安全邊距";position:absolute;right:4px;top:2px;font-size:10px;color:var(--magenta);background:rgba(255,255,255,.85);padding:0 4px;border-radius:3px}
+  .frame .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#7d8f9c;text-align:center;padding:16px;background:linear-gradient(150deg,#fdfefe,#eaf3f8)}
+  .frame .empty b{color:#3d5263;font-size:16px}
+  .frame .empty span{font-size:13px}
+  .preview-meta{font-size:13px;color:var(--muted);text-align:center}
+  .upload-btns{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;
+    padding:13px 20px;font-weight:900;font-size:16px;min-height:50px;border:2px solid transparent;text-decoration:none;
+  }
+  .btn.primary{background:var(--cyan);color:#fff;flex:1}
+  .btn.primary:active{background:var(--cyan-dark)}
+  .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn.magenta{background:var(--magenta);color:#fff;width:100%}
+  .fit-row{display:flex;align-items:center;gap:10px;width:100%;flex-wrap:wrap}
+  .fit-row .seg{flex:1;min-width:200px}
+  .side-toggle{display:none;gap:8px}
+  .side-toggle.show{display:flex}
+  .side-toggle button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-weight:700;min-height:40px}
+  .side-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+  .checks li{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;font-size:14.5px}
+  .checks li b{flex:none}
+  .checks .pass{background:var(--ok-bg)} .checks .warn{background:var(--warn-bg)} .checks .fail{background:var(--bad-bg)}
+  .checks .dot{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;text-align:center;line-height:22px;font-weight:900;font-size:13px;margin-top:1px}
+  .pass .dot{background:var(--ok)} .warn .dot{background:var(--yellow);color:#4a3500} .fail .dot{background:var(--bad)}
+  .banner{margin-top:16px;padding:14px;border-radius:12px;font-size:15px}
+  .banner.ok{background:var(--ok-bg);color:var(--ok);font-weight:700}
+  .banner.attn{background:var(--warn-bg)}
+  .banner.attn b{color:var(--warn)}
+  .proc-opts{display:grid;gap:8px;margin-top:12px}
+  .proc-sub{margin:8px 0 0 34px;display:grid;gap:8px}
+  .hidden{display:none!important}
+  .err{color:var(--bad);font-size:14px;font-weight:700;margin-top:10px;display:none}
+  .err.show{display:block}
+
+  /* quote */
+  aside.quote h2{font-size:19px;margin:0 0 2px;font-weight:900}
+  .quote-spec{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .qline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .qline span:last-child{font-weight:700;white-space:nowrap}
+  .qtotal{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px}
+  .qtotal span{font-weight:900}
+  .qtotal b{font-size:32px;font-weight:900;color:var(--magenta)}
+  .qnote{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  details.owner{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2)}
+  details.owner summary{font-weight:700;cursor:pointer;min-height:36px;display:flex;align-items:center}
+  details.owner .qline{font-size:13.5px;padding:6px 0}
+  details.owner .formula{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* conditions */
+  .cond-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .cond{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .cond h3{margin:0 0 8px;font-size:16px;font-weight:900}
+  .cond ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+  .cond li{margin:3px 0}
+  table.fees{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  table.fees td{padding:9px 4px;border-bottom:1px dashed var(--line)}
+  table.fees td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+
+  /* LINE contact */
+  .hero-points a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:inherit;text-decoration:none}
+  .hero-points a b{color:#06a94b}
+  .btn.line{background:#06c755;color:#fff}
+  .btn.line:active{background:#05a648}
+  section.line-contact{margin-top:16px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .line-copy{flex:1;min-width:min(280px,100%)}
+  .line-copy h2{font-size:22px;margin:0 0 6px;font-weight:900}
+  .line-copy p{margin:0 0 10px;color:var(--muted);font-size:15px}
+  .line-id{font-size:16px!important;color:var(--ink)!important}
+  .line-id strong{font-size:20px;letter-spacing:.02em;user-select:all}
+  .line-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+  .line-actions .btn{flex:1;min-width:180px}
+  .qr-box{flex:none;margin:0 auto;text-align:center;text-decoration:none;color:var(--muted);font-size:13px;font-weight:700}
+  .qr-box img{display:block;width:184px;height:184px;max-width:62vw;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+  .qr-box span{display:block;margin-top:8px}
+  .sheet-line{display:flex;gap:16px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+  .sheet-line img{flex:none;width:112px;height:112px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}
+  .sheet-line b{font-size:16px}
+  .sheet-line p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  @media (max-width:480px){
+    section.line-contact{gap:14px}
+    .qr-box img{width:168px;height:168px}
+    .sheet-line{align-items:flex-start}
+    .sheet-line img{width:96px;height:96px}
+  }
+
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:26px 16px 8px}
+  footer a{color:var(--cyan-dark);font-weight:700}
+
+  /* bottom bar */
+  .bottombar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(23,33,43,.12);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .bottombar .inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .bottombar .amt{flex:1;min-width:0}
+  .bottombar .amt small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bottombar .amt b{font-size:24px;font-weight:900;color:var(--magenta);line-height:1.15}
+  .bottombar .btn{flex:none;padding:13px 26px}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(10,16,22,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .overlay.show{display:flex}
+  @media (min-width:720px){.overlay{align-items:center;padding:20px}}
+  .sheet{
+    background:var(--surface);width:100%;max-width:560px;max-height:88dvh;overflow:auto;
+    border-radius:22px 22px 0 0;padding:24px 20px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  @media (min-width:720px){.sheet{border-radius:22px}}
+  .sheet h2{margin:0 0 4px;font-size:22px;font-weight:900}
+  .sheet .order-no{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .sheet .sum{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+  .sheet .next{font-size:14.5px;color:var(--muted);margin:14px 0}
+  .sheet .btns{display:grid;gap:10px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="cmyk" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="shop-name">好印工作室</p>
+    <h1>手機上傳圖檔，<span class="hl">馬上看預覽與報價</span></h1>
+    <p>好印工作室提供名片、大圖輸出、客製杯墊線上接單。選好規格、上傳設計圖，系統先幫你檢查檔案能不能印；收款採匯款，匯款帳號不公開在網站上，下單後再用 LINE 傳給你；匯款後請回傳後五碼對帳，確認入帳後排入印刷。價格先不含發票，需要開再另加 10%。</p>
+    <div class="hero-points">
+      <span>名片 <b>2 盒起印・交期 2 天</b></span>
+      <span>海報大圖 <b>交期 2 天</b></span>
+      <span>急件 <b>另計，先確認</b></span>
+      <span>收款 <b>匯款・帳號下單後 LINE 傳</b></span>
+      <span>檔案不合規 <b>可代處理</b></span>
+      <a href="#lineContact">LINE ID <b>kidskiss1983</b></a>
+    </div>
+    <nav class="steps" aria-label="下單步驟">
+      <a href="#step1"><i>1</i>選商品</a>
+      <a href="#step2"><i>2</i>選規格</a>
+      <a href="#step3"><i>3</i>上傳預覽</a>
+      <a href="#step4"><i>4</i>送出訂單</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <!-- 1 商品 -->
+    <section class="card" id="step1">
+      <h2><i>1</i>選商品</h2>
+      <p class="sub">先選要印的東西，下面規格與預覽框會跟著換。</p>
+      <div class="products" id="productPicker"></div>
+    </section>
+
+    <!-- 2 規格 -->
+    <section class="card" id="step2">
+      <h2><i>2</i>選規格</h2>
+      <p class="sub" id="specSub"></p>
+      <div id="specArea"></div>
+    </section>
+
+    <!-- 3 上傳預覽 -->
+    <section class="card" id="step3">
+      <h2><i>3</i>上傳圖檔・預覽檢查</h2>
+      <p class="sub" id="uploadSub"></p>
+      <div class="preview-stage">
+        <div class="side-toggle" id="sideToggle">
+          <button type="button" id="sideFront" aria-pressed="true">正面</button>
+          <button type="button" id="sideBack" aria-pressed="false">背面</button>
+        </div>
+        <div class="frame" id="frame">
+          <div class="empty" id="frameEmpty">
+            <b>還沒有上傳圖檔</b>
+            <span id="frameEmptyHint"></span>
+          </div>
+          <img id="frameImg" alt="上傳圖檔預覽" class="hidden">
+          <div class="safe" aria-hidden="true"></div>
+        </div>
+        <div class="preview-meta" id="previewMeta"></div>
+        <div class="fit-row hidden" id="fitRow">
+          <div class="seg" role="group" aria-label="圖片貼合方式">
+            <button type="button" id="fitCover" aria-pressed="true">填滿裁切</button>
+            <button type="button" id="fitContain" aria-pressed="false">完整顯示</button>
+          </div>
+        </div>
+        <div class="upload-btns">
+          <button type="button" class="btn primary" id="uploadFrontBtn">上傳圖檔</button>
+          <button type="button" class="btn ghost hidden" id="uploadBackBtn">上傳背面圖</button>
+          <button type="button" class="btn ghost" id="sampleBtn">用範例圖試試</button>
+        </div>
+        <input type="file" id="fileFront" accept="image/*" class="hidden">
+        <input type="file" id="fileBack" accept="image/*" class="hidden">
+      </div>
+
+      <div id="checkArea"></div>
+      <div id="procArea"></div>
+      <p class="err" id="procErr">檔案檢查未通過，請先選一個處理方式（換檔／代處理／照印）再送出。</p>
+    </section>
+
+    <!-- 報價 -->
+    <aside class="quote" id="quoteBox" aria-live="polite">
+      <h2>即時報價</h2>
+      <p class="quote-spec" id="quoteSpec"></p>
+      <p class="quote-spec" id="quoteDelivery" style="margin-top:-8px"></p>
+      <div id="quoteLines"></div>
+      <div class="qtotal"><span id="quoteTotalLabel">總計（未含發票）</span><b id="quoteTotal">NT$0</b></div>
+      <label class="checkline" style="margin-top:10px"><input type="checkbox" id="needInvoiceQuote" aria-label="需要發票，另加10%"><span><b>需要發票（另加 10%）</b><span>不勾選時報價未含發票稅金</span></span></label>
+      <p class="qnote" id="quoteNote">未含發票，需要發票另加 10%。運費為參考價，實際以包裝尺寸與重量為準；特殊加工（圓角、包邊等）另行確認後報價。</p>
+    </aside>
+
+    <!-- 4 聯絡送出 -->
+    <section class="card" id="step4">
+      <h2><i>4</i>聯絡資料・送出訂單</h2>
+      <p class="sub">送出後好印工作室以電話或 LINE 跟你確認檔案、交期與總金額，再用 LINE 傳匯款帳號給你（帳號不公開在網站上）；匯款後請回傳匯款後五碼對帳，確認入帳後排入印刷，不會直接扣款。名片交期約 2 天（急件另計）、海報約 2 天。</p>
+      <form id="orderForm" novalidate>
+        <div class="row">
+          <div>
+            <label class="fl" for="fName">姓名 *</label>
+            <input type="text" id="fName" autocomplete="name" placeholder="例：王小明">
+          </div>
+          <div>
+            <label class="fl" for="fPhone">手機 *</label>
+            <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="09xx-xxx-xxx">
+          </div>
+        </div>
+        <div style="height:14px"></div>
+        <div class="row">
+          <div>
+            <label class="fl" for="fLine">LINE ID（選填）</label>
+            <input type="text" id="fLine" placeholder="方便傳檔案確認">
+          </div>
+          <div>
+            <label class="fl" for="fDelivery">取貨方式（運費加入總價，面交免運）</label>
+            <select id="fDelivery">
+              <option value="store" selected>店到店取貨（7-11／全家）＋NT$60</option>
+              <option value="blackcat">黑貓宅急便 ＋NT$130 起</option>
+              <option value="dayuan">大榮貨運 ＋NT$180 起</option>
+              <option value="pickup">面交自取（下單後 LINE 約時間地點）＋NT$0</option>
+            </select>
+            <p class="hint">運費為參考價，實際以包裝尺寸與重量為準，差額會在確認訂單時先告知。選面交自取不用先跑一趟，下單後我們用 LINE 跟你約時間和地點。</p>
+          </div>
+        </div>
+        <p class="field-label">發票</p>
+        <label class="checkline"><input type="checkbox" id="needInvoice" aria-label="需要發票，另加10%">
+          <span><b>需要發票（另加 10%）</b><span>勾選後總價加計 10% 營業稅，並選擇二聯或三聯</span></span></label>
+        <div id="invTypeArea" class="hidden" style="margin-top:14px">
+        <div class="seg" role="group" aria-label="發票種類">
+          <button type="button" id="inv2" aria-pressed="true">二聯式（個人）</button>
+          <button type="button" id="inv3" aria-pressed="false">三聯式（公司）</button>
+        </div>
+        </div>
+        <div id="inv3Fields" class="hidden" style="margin-top:14px">
+          <div class="row">
+            <div>
+              <label class="fl" for="fTaxId">統一編號 *</label>
+              <input type="text" id="fTaxId" inputmode="numeric" maxlength="8" placeholder="8 碼數字">
+            </div>
+            <div>
+              <label class="fl" for="fCompany">公司抬頭 *</label>
+              <input type="text" id="fCompany" placeholder="公司全名">
+            </div>
+          </div>
+        </div>
+        <p class="field-label">備註</p>
+        <textarea id="fNotes" placeholder="例：急件、背面也要印、顏色希望接近螢幕色…"></textarea>
+        <p class="err" id="formErr"></p>
+        <div style="height:16px"></div>
+        <button type="submit" class="btn magenta">送出訂單（先確認、後付款）</button>
+      </form>
+    </section>
+
+    <!-- 印刷條件 -->
+    <section class="card" id="conditions">
+      <h2>印刷檔案條件</h2>
+      <p class="sub">檔案符合以下條件免處理費；不符合可以自己換檔，或交給我們代處理。</p>
+      <div class="cond-grid">
+        <div class="cond">
+          <h3>名片 成品 90×54mm</h3>
+          <ul>
+            <li>出血尺寸 92×56mm（四邊各加 1mm 出血）</li>
+            <li>解析度 300dpi 以上（約 1087×661px）</li>
+            <li>重要文字距成品邊至少 3mm</li>
+            <li>色彩模式 CMYK 最佳</li>
+          </ul>
+        </div>
+        <div class="cond">
+          <h3>大圖輸出</h3>
+          <ul>
+            <li>解析度 150dpi 以上（依成品尺寸換算）</li>
+            <li>圖檔比例與成品寬高一致，避免裁切</li>
+            <li>重要文字不要太靠邊</li>
+            <li>1 才約 30×30cm，依面積計價</li>
+          </ul>
+        </div>
+        <div class="cond">
+          <h3>客製杯墊</h3>
+          <ul>
+            <li>圖檔至少 1200×1200px（正方形）</li>
+            <li>圓形杯墊四角會被裁掉，主體放中間</li>
+            <li>重要文字距邊留安全距離</li>
+          </ul>
+        </div>
+        <div class="cond">
+          <h3>交期</h3>
+          <ul>
+            <li>名片約 2 天，急件另計（先確認再排）</li>
+            <li>海報／大圖輸出約 2 天</li>
+            <li>交期自檔案確認、匯款完成後起算</li>
+          </ul>
+        </div>
+        <div class="cond">
+          <h3>收款方式：匯款</h3>
+          <ul>
+            <li>匯款帳號不公開在網站上</li>
+            <li>下單後先確認檔案與總金額，再用 LINE 傳匯款帳號給你，不會直接扣款</li>
+            <li>匯款後請加 LINE（ID：kidskiss1983）回傳訂單編號與匯款後五碼，方便對帳</li>
+            <li>確認入帳後排入印刷並通知出貨</li>
+          </ul>
+        </div>
+        <div class="cond">
+          <h3>運費參考</h3>
+          <ul>
+            <li>店到店（7-11／全家）NT$60</li>
+            <li>黑貓宅急便 NT$130 起</li>
+            <li>大榮貨運 NT$180 起，適合超長海報</li>
+            <li>面交自取免運費：下單後 LINE 約時間地點</li>
+            <li>運費實際以包裝尺寸與重量為準</li>
+          </ul>
+        </div>
+      </div>
+      <p class="field-label">檔案代處理費用</p>
+      <table class="fees">
+        <tr><td>簡單放大、裁切、補出血</td><td>NT$200</td></tr>
+        <tr><td>去背（換底色／透明底）</td><td>NT$300</td></tr>
+        <tr><td>重新排版（文字重打、版面重做）</td><td>NT$500 起</td></tr>
+        <tr><td>照原檔直接印（模糊／裁切自行承擔）</td><td>免費，需勾同意</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <!-- LINE 聯絡 -->
+  <section class="card line-contact" id="lineContact" aria-labelledby="lineTitle">
+    <div class="line-copy">
+      <h2 id="lineTitle">用 LINE 聯絡好印工作室</h2>
+      <p>下單確認、傳圖檔、約面交時間地點都在 LINE 進行；匯款帳號不公開在網站上，下單後我們會用 LINE 傳給你。</p>
+      <p class="line-id">LINE ID：<strong>kidskiss1983</strong></p>
+      <div class="line-actions">
+        <a class="btn line" href="https://line.me/ti/p/~kidskiss1983" target="_blank" rel="noopener">點我加 LINE 好友</a>
+        <button type="button" class="btn ghost" id="copyLineId">複製 LINE ID</button>
+      </div>
+      <p>手機點按鈕直接開啟 LINE 加好友；用電腦看網站時，請拿手機掃 QR Code 加好友。收到帳號匯款後，請回傳訂單編號與匯款後五碼，方便我們對帳排印。</p>
+    </div>
+    <a class="qr-box" href="https://line.me/ti/p/~kidskiss1983" target="_blank" rel="noopener" aria-label="加入好印工作室 LINE 好友，ID kidskiss1983">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAAG4AQMAAAANBGDwAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACGklEQVR4nO3cQXLCMAyFYXdYsOwRcpQejRwtR8kRWHbB4MaypMiBDktmxP82gYQvXXlk2UlLIYS8MTVkaSe+t4N+n7/68V7O8Wc4XF53s5Eh4CaHctp/tbZr535oueBwqd13u6ygZ/t+LVOd2+epj6N1A3IXHO5jnIycxU5udeUXh/tctxWUqw2mqVpwuA9yGh1H1/JT95MC7q/nZzhcDhfifYccHFxe9+84XA53yMmuqNO+42VwuBTOBodOt3pdsYu975jHAw6X12mnoTOr2I7X9pNWUGT7QkeVz7NwuJTOM7bj6jQyz/qnLOFwidxpryReUKrvW0gDrtvb9aGu4HBJXRs5y2HfQn5ZrKCUXl4KDpfX1aHT2BdoPVO1DPMsHC6luxlvkc8/fd9iCg2Hl5fVbofD4Q5O6tE4TTuu70729NSMwyV2vgPuzw8qf1jRfTY/w+Fyud6a7HfxtsUzh9cu1sNzVjhcNud8sUEi3fxqI2cvL+dhHOFwGd3xQdoS1nePifMzHC6jk847ZBnWdyc/b48R4nBp3ZhYXuK6VMvFPA6X1tWQJXTlWkJk5AzvH9lfwOEyuuH9o/h8ebWVWdv40/aj4nCZ3fF97WrrtFWfD9Gzz9azcLjcTp4275l1hH0Jf7pvgcNldr5KFWL7FsPNcLikTuN1xYeTZAp9R3yPD4fL6EL2ujKs0876Wt7wbwFxONzuCCFvyh9oBW5z5K7P3gAAAABJRU5ErkJggg==" alt="LINE 加好友 QR Code，ID kidskiss1983" width="440" height="440">
+      <span>掃碼加好友・kidskiss1983</span>
+    </a>
+  </section>
+
+  <footer>好印工作室・名片／大圖輸出／客製杯墊・LINE ID <a href="https://line.me/ti/p/~kidskiss1983" target="_blank" rel="noopener">kidskiss1983</a><br>價格為估價，正式接單前以確認後的報價為準；運費為參考價，實際以包裝尺寸與重量為準</footer>
+</div>
+
+<div class="bottombar">
+  <div class="inner">
+    <div class="amt">
+      <small id="barSpec"></small>
+      <b id="barTotal">NT$0</b>
+    </div>
+    <a class="btn primary" href="#step4" style="flex:none">填資料送出</a>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle">訂單已送出</h2>
+    <p class="order-no" id="orderNo"></p>
+    <div class="sum" id="orderSummary"></div>
+    <p class="next" id="sheetNext">下一步：請加 LINE（ID：kidskiss1983），傳訂單編號給我們確認檔案、交期與總金額；匯款帳號不公開在網站上，確認後我們會用 LINE 傳給你，匯款後請回傳後五碼對帳，確認入帳後排入印刷。</p>
+    <div class="sheet-line">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbgAAAG4AQMAAAANBGDwAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACGklEQVR4nO3cQXLCMAyFYXdYsOwRcpQejRwtR8kRWHbB4MaypMiBDktmxP82gYQvXXlk2UlLIYS8MTVkaSe+t4N+n7/68V7O8Wc4XF53s5Eh4CaHctp/tbZr535oueBwqd13u6ygZ/t+LVOd2+epj6N1A3IXHO5jnIycxU5udeUXh/tctxWUqw2mqVpwuA9yGh1H1/JT95MC7q/nZzhcDhfifYccHFxe9+84XA53yMmuqNO+42VwuBTOBodOt3pdsYu975jHAw6X12mnoTOr2I7X9pNWUGT7QkeVz7NwuJTOM7bj6jQyz/qnLOFwidxpryReUKrvW0gDrtvb9aGu4HBJXRs5y2HfQn5ZrKCUXl4KDpfX1aHT2BdoPVO1DPMsHC6luxlvkc8/fd9iCg2Hl5fVbofD4Q5O6tE4TTuu70729NSMwyV2vgPuzw8qf1jRfTY/w+Fyud6a7HfxtsUzh9cu1sNzVjhcNud8sUEi3fxqI2cvL+dhHOFwGd3xQdoS1nePifMzHC6jk847ZBnWdyc/b48R4nBp3ZhYXuK6VMvFPA6X1tWQJXTlWkJk5AzvH9lfwOEyuuH9o/h8ebWVWdv40/aj4nCZ3fF97WrrtFWfD9Gzz9azcLjcTp4275l1hH0Jf7pvgcNldr5KFWL7FsPNcLikTuN1xYeTZAp9R3yPD4fL6EL2ujKs0876Wt7wbwFxONzuCCFvyh9oBW5z5K7P3gAAAABJRU5ErkJggg==" alt="LINE 加好友 QR Code，ID kidskiss1983" width="440" height="440">
+      <div>
+        <b>加 LINE 完成確認</b>
+        <p>LINE ID：kidskiss1983<br>手機點下方按鈕加好友，電腦掃 QR Code。加好友後先傳「訂單編號」，我們確認後用 LINE 傳匯款帳號；匯款後再回傳「匯款後五碼」對帳。</p>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn line" href="https://line.me/ti/p/~kidskiss1983" target="_blank" rel="noopener">加 LINE 傳訂單編號</a>
+      <button type="button" class="btn primary" id="copyBtn">複製訂單內容</button>
+      <button type="button" class="btn ghost" id="closeSheet">關閉，繼續逛</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TAX = 1.10;                 /* 發票營業稅 */
+
+  var CARD_PAPERS = [
+    {id:"yiji",    name:"一級卡 250μm", minBoxes:3, baseCost:78,  note:"基本款，量大划算"},
+    {id:"lanyi",   name:"萊妮卡",       minBoxes:2, baseCost:90,  note:"細緻紋路，質感佳"},
+    {id:"xiangya", name:"象牙卡",       minBoxes:2, baseCost:90,  note:"溫潤霧面，好書寫"},
+    {id:"ange",    name:"安格卡",       minBoxes:2, baseCost:90,  note:"特殊紋理紙"},
+    {id:"super",   name:"超級合成",     minBoxes:2, baseCost:110, note:"防水耐撕"},
+    {id:"matte",   name:"雙面霧膜",     minBoxes:2, baseCost:106, note:"霧面質感，最受歡迎"},
+    {id:"gloss",   name:"雙面亮膜",     minBoxes:2, baseCost:106, note:"亮面鮮豔"},
+    {id:"spotuv",  name:"霧膜＋局部光", minBoxes:2, baseCost:130, note:"Logo 局部上亮"},
+    {id:"velvet",  name:"絲絨卡",       minBoxes:2, baseCost:275, note:"絨毛觸感，高級感"},
+    {id:"frosted", name:"透明霧透",     minBoxes:2, baseCost:365, note:"半透明特殊卡"}
+  ];
+  var LARGE_MATERIALS = [
+    {id:"canvas-low",  name:"防水帆布（低解析）", perCai:16, note:"戶外布條、活動背板"},
+    {id:"canvas-high", name:"防水帆布（高解析）", perCai:19, note:"近看也清楚"},
+    {id:"canvas-mesh", name:"透風帆布",           perCai:25, note:"風大不怕吹破"},
+    {id:"canvas-seam", name:"無接縫帆布",         perCai:34, note:"大尺寸一體成形"},
+    {id:"pp",          name:"PP 相紙",            perCai:23, note:"海報、室內展示"},
+    {id:"pp-flat",     name:"不捲曲 PP",          perCai:26, note:"立牌、掛軸不捲邊"},
+    {id:"backlit",     name:"燈片",               perCai:33, note:"燈箱透光用"},
+    {id:"water-paper", name:"水性紙",             perCai:18, note:"室內海報經濟款"},
+    {id:"water-pp",    name:"水性 PP",            perCai:21, note:"室內展示"}
+  ];
+  var COASTER_TYPES = [
+    {id:"ceramic",       name:"陶瓷杯墊",       unitCost:100, unit:"個", shape:"circle", note:"吸水、質感好"},
+    {id:"diatom-round",  name:"硅藻土圓形",     unitCost:120, unit:"個", shape:"circle", note:"強力吸水速乾"},
+    {id:"diatom-square", name:"硅藻土方形",     unitCost:120, unit:"個", shape:"square", note:"強力吸水速乾"},
+    {id:"shaped",        name:"造型杯墊",       unitCost:150, unit:"個", shape:"blob",   note:"特殊造型，吸睛"},
+    {id:"paper",         name:"吸水紙杯墊",     unitCost:190, unit:"組", shape:"square", note:"1 組 10 個，活動贈品"}
+  ];
+  var PRODUCTS = {
+    card:    {name:"名片",     margin:0.30, minProfit:50, mock:"mock-card",    tagline:"成品 90×54・出血 92×56mm", specSub:"名片成品 90×54mm、出血尺寸 92×56mm，2 盒起印（一級卡 3 盒起），1 盒 100 張。交期約 2 天，急件另計（送出後先確認）。選紙材、單雙面與盒數，價格即時更新。"},
+    large:   {name:"大圖輸出", margin:0.30, minProfit:100, mock:"mock-poster",  tagline:"海報・布條・背板",     specSub:"海報與大圖交期約 2 天。依面積計價：1 才約 30×30cm，不足 1 才以 1 才計，每件最低消費 NT$200。"},
+    coaster: {name:"客製杯墊", margin:0.50, minProfit:100, mock:"mock-coaster", tagline:"陶瓷・硅藻土・造型",   specSub:"把照片或 Logo 印上杯墊，1 個就能做，送禮、店家周邊都適合。"}
+  };
+  var SHIPPING = [
+    {id:"store",    name:"店到店取貨（7-11／全家）", fee:60,  from:false},
+    {id:"blackcat", name:"黑貓宅急便",               fee:130, from:true},
+    {id:"dayuan",   name:"大榮貨運",                 fee:180, from:true},
+    {id:"pickup",   name:"面交自取（下單後 LINE 約時間地點）", fee:0,   from:false}
+  ];
+  var SERVICE_FEES = [
+    {id:"crop",   name:"簡單放大／裁切／補出血", fee:200},
+    {id:"cutout", name:"去背（換底色／透明底）", fee:300},
+    {id:"layout", name:"重新排版",               fee:500, suffix:"起"}
+  ];
+
+  var state = {
+    product:"card",
+    card:{paper:"yiji", boxes:3, sides:"double", addons:[]},
+    large:{material:"canvas-low", w:90, h:60, qty:1, addons:[]},
+    coaster:{type:"ceramic", qty:1, addons:[]},
+    imgFront:null, imgBack:null, viewing:"front", fit:"cover",
+    procMode:null, serviceId:"crop", consent:false,
+    invoiceNeeded:false, invoice:"2", shipping:"store"
+  };
+
+  function $(id){return document.getElementById(id);}
+  function money(n){return "NT$" + Math.round(n).toLocaleString("zh-TW");}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function findById(list,id){for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]; return list[0];}
+
+  /* ---------- pricing ---------- */
+  function costInfo(){
+    var p = state.product;
+    if(p==="card"){
+      var paper = findById(CARD_PAPERS, state.card.paper);
+      var perBox = paper.baseCost / paper.minBoxes;
+      return {
+        cost: Math.round(perBox * state.card.boxes),
+        spec: "名片（出血 92×56mm）・" + paper.name + "・" + (state.card.sides==="double"?"雙面":"單面") + "・" + state.card.boxes + " 盒（" + (state.card.boxes*100) + " 張）"
+      };
+    }
+    if(p==="large"){
+      var mat = findById(LARGE_MATERIALS, state.large.material);
+      var cai = Math.max(1, Math.ceil(state.large.w * state.large.h / 900));
+      var perPiece = Math.max(100, cai * mat.perCai);
+      return {
+        cost: perPiece * state.large.qty,
+        spec: "大圖輸出・" + mat.name + "・" + state.large.w + "×" + state.large.h + "cm（" + cai + " 才）× " + state.large.qty + " 件",
+        cai: cai
+      };
+    }
+    var t = findById(COASTER_TYPES, state.coaster.type);
+    return {
+      cost: t.unitCost * state.coaster.qty,
+      spec: "客製杯墊・" + t.name + " × " + state.coaster.qty + " " + t.unit + (t.id==="paper" ? "（共 " + (state.coaster.qty*10) + " 個）" : "")
+    };
+  }
+  function processingFee(){
+    if(!state.imgFront) return 0;
+    var chk = checkImage();
+    if(!chk || chk.overall==="pass") return 0;
+    if(state.procMode==="service") return findById(SERVICE_FEES, state.serviceId).fee;
+    return 0;
+  }
+  function quote(){
+    var info = costInfo();
+    var rate = PRODUCTS[state.product].margin;
+    var rawProfit = info.cost * rate;
+    var minProfit = PRODUCTS[state.product].minProfit;
+    var profit = Math.max(rawProfit, minProfit);
+    var fee = processingFee();
+    var sideDiscount = (state.product==="card" && state.card.sides==="single") ? 10 * state.card.boxes : 0;
+    var untaxed = info.cost + profit + fee - sideDiscount;
+    var ship = findById(SHIPPING, state.shipping);
+    var taxed = Math.round(untaxed * (state.invoiceNeeded ? TAX : 1));
+    var total = taxed + ship.fee;
+    return {info:info, rate:rate, rawProfit:rawProfit, profit:profit, minProfit:minProfit, topped:profit>rawProfit,
+            fee:fee, sideDiscount:sideDiscount, untaxed:untaxed, tax:taxed-untaxed, total:total, ship:ship,
+            goods:info.cost+profit-sideDiscount};
+  }
+  function sellFrom(cost, productKey, discount){
+    var profit = Math.max(cost * PRODUCTS[productKey].margin, PRODUCTS[productKey].minProfit);
+    return Math.round((cost + profit - (discount || 0)) * (state.invoiceNeeded ? TAX : 1));
+  }
+
+  /* ---------- product picker ---------- */
+  function renderProducts(){
+    var fromPrices = {
+      card: sellFrom(78,"card",30), /* 一級卡單面 3 盒，每盒便宜 NT$10 */
+      large: sellFrom(100,"large"),
+      coaster: sellFrom(100,"coaster")
+    };
+    var html = "";
+    Object.keys(PRODUCTS).forEach(function(key){
+      var p = PRODUCTS[key];
+      html += '<button type="button" class="product" data-product="'+key+'" aria-pressed="'+(state.product===key)+'">'
+        + '<span class="mock"><span class="'+p.mock+'"></span></span>'
+        + '<h3>'+p.name+'</h3><p>'+p.tagline+'</p>'
+        + '<p class="from">'+money(fromPrices[key])+' <small>起（'+(state.invoiceNeeded?"含稅":"未含發票")+')</small></p></button>';
+    });
+    $("productPicker").innerHTML = html;
+    Array.prototype.forEach.call($("productPicker").querySelectorAll("[data-product]"), function(btn){
+      btn.addEventListener("click", function(){
+        state.product = btn.getAttribute("data-product");
+        state.viewing = "front";
+        renderProducts(); renderSpec(); updateAll();
+      });
+    });
+  }
+
+  /* ---------- spec area ---------- */
+  function optBtn(group, id, title, sub, pressed){
+    return '<button type="button" class="opt" data-group="'+group+'" data-id="'+id+'" aria-pressed="'+pressed+'"><b>'+title+'</b><span>'+sub+'</span></button>';
+  }
+  function stepperHtml(id, value, unitLabel){
+    return '<div class="stepper"><button type="button" data-step="'+id+':-1" aria-label="減少">−</button>'
+      + '<input type="number" id="'+id+'" value="'+value+'" min="1" inputmode="numeric" aria-label="'+unitLabel+'">'
+      + '<button type="button" data-step="'+id+':1" aria-label="增加">＋</button></div>';
+  }
+  function addonsHtml(list, selected){
+    return '<div class="addons">' + list.map(function(a){
+      var on = selected.indexOf(a.id) >= 0;
+      return '<label class="checkline"><input type="checkbox" aria-label="' + a.name + '" data-addon="'+a.id+'" '+(on?"checked":"")+'>'
+        + '<span><b>'+a.name+'</b><span>'+a.note+'</span></span></label>';
+    }).join("") + '</div>';
+  }
+
+  function renderSpec(){
+    $("specSub").textContent = PRODUCTS[state.product].specSub;
+    var area = $("specArea"), html = "";
+    if(state.product==="card"){
+      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
+      html += '<p class="field-label">紙材 <small>（價格為起印盒數售價，' + taxLabel + '）</small></p><div class="opts">';
+      CARD_PAPERS.forEach(function(p){
+        var discount = state.card.sides==="single" ? 10 * p.minBoxes : 0;
+        html += optBtn("paper", p.id, p.name,
+          p.minBoxes + ' 盒起・' + p.note + '<br><span class="price">' + money(sellFrom(p.baseCost,"card",discount)) + ' 起</span>',
+          state.card.paper===p.id);
+      });
+      html += '</div><p class="field-label">印刷面 <small>（單面每盒便宜 NT$10，雙面維持原價）</small></p>'
+        + '<div class="seg" role="group" aria-label="單雙面">'
+        + '<button type="button" data-sides="single" aria-pressed="'+(state.card.sides==="single")+'">單面・每盒省 NT$10</button>'
+        + '<button type="button" data-sides="double" aria-pressed="'+(state.card.sides==="double")+'">雙面</button></div>'
+        + '<p class="field-label">盒數 <small>（1 盒 100 張）</small></p>'
+        + stepperHtml("cardBoxes", state.card.boxes, "盒數")
+        + '<p class="hint" id="cardHint"></p>'
+        + '<p class="field-label">加工需求 <small>（另行報價，先勾選告知）</small></p>'
+        + addonsHtml([{id:"round",name:"圓角",note:"四角導圓，不刮手"},{id:"hole",name:"打洞",note:"吊牌、掛卡用"}], state.card.addons);
+    } else if(state.product==="large"){
+      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
+      html += '<p class="field-label">材質 <small>（價格為每才約價，' + taxLabel + '）</small></p><div class="opts">';
+      LARGE_MATERIALS.forEach(function(m){
+        var perCaiSell = Math.round(m.perCai * (1 + PRODUCTS.large.margin) * (state.invoiceNeeded ? TAX : 1));
+        html += optBtn("material", m.id, m.name,
+          m.note + '<br><span class="price">約 ' + money(perCaiSell) + '／才</span>',
+          state.large.material===m.id);
+      });
+      html += '</div><p class="field-label">成品尺寸（公分）</p>'
+        + '<div class="preset-row">'
+        + [[42,59],["A2 海報",42,59],[59,84],["A1 海報",59,84],[60,90],["60×90",60,90],[90,120],["90×120",90,120],[200,60],["布條 200×60",200,60]]
+            .filter(function(x){return typeof x[0]==="string";})
+            .map(function(x){return '<button type="button" class="preset" data-preset="'+x[1]+'x'+x[2]+'">'+x[0]+'</button>';}).join("")
+        + '</div>'
+        + '<div class="row"><div><label class="fl" for="largeW">寬 cm</label><input type="number" id="largeW" value="'+state.large.w+'" min="10" max="1000" inputmode="numeric"></div>'
+        + '<div><label class="fl" for="largeH">高 cm</label><input type="number" id="largeH" value="'+state.large.h+'" min="10" max="1000" inputmode="numeric"></div></div>'
+        + '<p class="hint" id="largeHint"></p>'
+        + '<p class="field-label">件數</p>' + stepperHtml("largeQty", state.large.qty, "件數")
+        + '<p class="field-label">後加工需求 <small>（另行報價，先勾選告知）</small></p>'
+        + addonsHtml([{id:"trim",name:"裁切",note:"裁到成品尺寸"},{id:"hem",name:"包邊",note:"布條四邊車縫"},{id:"eyelet",name:"打洞（雞眼）",note:"方便綁繩懸掛"}], state.large.addons);
+    } else {
+      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
+      html += '<p class="field-label">杯墊種類 <small>（價格為 1 個／1 組售價，' + taxLabel + '）</small></p><div class="opts">';
+      COASTER_TYPES.forEach(function(t){
+        html += optBtn("coasterType", t.id, t.name,
+          t.note + '<br><span class="price">' + money(sellFrom(t.unitCost,"coaster")) + '／' + t.unit + ' 起</span>',
+          state.coaster.type===t.id);
+      });
+      html += '</div><p class="field-label">數量</p>' + stepperHtml("coasterQty", state.coaster.qty, "數量")
+        + '<p class="hint">數量越多，平均單價越划算，總價會即時更新。</p>'
+        + '<p class="field-label">包裝需求 <small>（另行報價，先勾選告知）</small></p>'
+        + addonsHtml([{id:"giftbox",name:"禮盒包裝",note:"送禮用，含緞帶"},{id:"sleeve",name:"紙套包裝",note:"店家販售、贈品"}], state.coaster.addons);
+    }
+    area.innerHTML = html;
+    bindSpec();
+    updateSpecHints();
+  }
+
+  function updateSpecHints(){
+    if(state.product==="card" && $("cardHint")){
+      var paper = findById(CARD_PAPERS, state.card.paper);
+      $("cardHint").textContent = paper.name + " " + paper.minBoxes + " 盒起印，目前 " + state.card.boxes + " 盒共 " + (state.card.boxes*100) + " 張。"
+        + (state.card.sides==="single"
+          ? "單面每盒便宜 NT$10，本次共折 NT$" + (10*state.card.boxes) + "。"
+          : "雙面維持原價；改單面每盒便宜 NT$10。");
+    }
+    if(state.product==="large" && $("largeHint")){
+      var cai = Math.max(1, Math.ceil(state.large.w * state.large.h / 900));
+      $("largeHint").textContent = state.large.w + "×" + state.large.h + "cm 約 " + cai + " 才（1 才約 30×30cm），每件最低消費 NT$200。";
+    }
+  }
+
+  function bindSpec(){
+    var area = $("specArea");
+    Array.prototype.forEach.call(area.querySelectorAll("[data-group]"), function(btn){
+      btn.addEventListener("click", function(){
+        var g = btn.getAttribute("data-group"), id = btn.getAttribute("data-id");
+        if(g==="paper"){
+          state.card.paper = id;
+          var paper = findById(CARD_PAPERS, id);
+          if(state.card.boxes < paper.minBoxes) state.card.boxes = paper.minBoxes;
+        }
+        if(g==="material") state.large.material = id;
+        if(g==="coasterType") state.coaster.type = id;
+        renderSpec(); updateAll();
+      });
+    });
+    Array.prototype.forEach.call(area.querySelectorAll("[data-sides]"), function(btn){
+      btn.addEventListener("click", function(){
+        state.card.sides = btn.getAttribute("data-sides");
+        if(state.card.sides==="single") state.viewing = "front";
+        renderSpec(); updateAll();
+      });
+    });
+    Array.prototype.forEach.call(area.querySelectorAll("[data-preset]"), function(btn){
+      btn.addEventListener("click", function(){
+        var parts = btn.getAttribute("data-preset").split("x");
+        state.large.w = parseInt(parts[0],10); state.large.h = parseInt(parts[1],10);
+        renderSpec(); updateAll();
+      });
+    });
+    Array.prototype.forEach.call(area.querySelectorAll("[data-step]"), function(btn){
+      btn.addEventListener("click", function(){
+        var parts = btn.getAttribute("data-step").split(":");
+        var input = $(parts[0]);
+        var v = (parseInt(input.value,10) || 1) + parseInt(parts[1],10);
+        input.value = v;
+        input.dispatchEvent(new Event("change"));
+      });
+    });
+    Array.prototype.forEach.call(area.querySelectorAll("[data-addon]"), function(cb){
+      cb.addEventListener("change", function(){
+        var list = state[state.product].addons, id = cb.getAttribute("data-addon");
+        var i = list.indexOf(id);
+        if(cb.checked && i<0) list.push(id);
+        if(!cb.checked && i>=0) list.splice(i,1);
+        updateAll();
+      });
+    });
+    function numBind(id, apply){
+      var el = $(id); if(!el) return;
+      el.addEventListener("change", function(){ apply(parseInt(el.value,10)); renderSpec(); updateAll(); });
+    }
+    numBind("cardBoxes", function(v){
+      var paper = findById(CARD_PAPERS, state.card.paper);
+      state.card.boxes = Math.min(100, Math.max(paper.minBoxes, isNaN(v)?paper.minBoxes:v));
+    });
+    numBind("largeQty", function(v){ state.large.qty = Math.min(999, Math.max(1, isNaN(v)?1:v)); });
+    numBind("coasterQty", function(v){ state.coaster.qty = Math.min(9999, Math.max(1, isNaN(v)?1:v)); });
+    numBind("largeW", function(v){ state.large.w = Math.min(1000, Math.max(10, isNaN(v)?90:v)); });
+    numBind("largeH", function(v){ state.large.h = Math.min(1000, Math.max(10, isNaN(v)?60:v)); });
+  }
+
+  /* ---------- preview & checks ---------- */
+  function targetRatio(){
+    if(state.product==="card") return 92/56;
+    if(state.product==="large") return state.large.w/state.large.h;
+    return 1;
+  }
+  function printWidthCm(){
+    if(state.product==="card") return 9.2;
+    if(state.product==="large") return state.large.w;
+    return 10;
+  }
+  function dpiThresholds(){
+    if(state.product==="large") return {pass:150, warn:72, label:"150dpi"};
+    return {pass:300, warn:200, label:"300dpi"};
+  }
+  function checkImage(){
+    var img = state.imgFront;
+    if(!img) return null;
+    var items = [];
+    var dpi = Math.round(img.w / (printWidthCm()/2.54));
+    var th = dpiThresholds();
+    if(dpi >= th.pass) items.push({level:"pass", title:"解析度通過", desc:"約 " + dpi + "dpi，達到建議的 " + th.label + "，印出來清晰。"});
+    else if(dpi >= th.warn) items.push({level:"warn", title:"解析度偏低", desc:"約 " + dpi + "dpi，低於建議 " + th.label + "，近看可能有點糊。"});
+    else items.push({level:"fail", title:"解析度不足", desc:"約 " + dpi + "dpi，遠低於建議 " + th.label + "，印出來會明顯模糊。"});
+
+    var ratio = img.w/img.h, target = targetRatio();
+    var diff = Math.abs(ratio-target)/target*100;
+    if(diff <= 5) items.push({level:"pass", title:"比例符合", desc:"圖檔比例與成品接近，不會裁掉重要內容。"});
+    else if(diff <= 15) items.push({level:"warn", title:"比例略有差異", desc:"填滿時邊緣會裁掉約 " + Math.round(diff) + "%，請確認主體沒被切到。"});
+    else items.push({level:"fail", title:"比例不符", desc:"圖檔比例與成品差 " + Math.round(diff) + "%，直接印會裁掉很多或留大片空白。"});
+
+    if(img.sizeMB > 20) items.push({level:"warn", title:"檔案偏大", desc:"約 " + img.sizeMB.toFixed(1) + "MB，上傳與傳輸會比較久，建議壓縮後再傳。"});
+    else items.push({level:"pass", title:"檔案格式可用", desc:img.name + "（" + img.w + "×" + img.h + "px）"});
+
+    var overall = "pass";
+    items.forEach(function(it){
+      if(it.level==="fail") overall = "fail";
+      else if(it.level==="warn" && overall==="pass") overall = "warn";
+    });
+    return {items:items, overall:overall, dpi:dpi};
+  }
+
+  function renderPreview(){
+    var frame = $("frame"), imgEl = $("frameImg");
+    var ratio = targetRatio();
+    frame.style.aspectRatio = ratio + " / 1";
+    frame.className = "frame" + (state.product==="coaster" ? " coaster" : "") + (state.fit==="contain" ? " contain" : "");
+    if(state.product==="coaster"){
+      var shape = findById(COASTER_TYPES, state.coaster.type).shape;
+      frame.style.borderRadius = shape==="circle" ? "50%" : (shape==="blob" ? "38% 62% 55% 45% / 45% 40% 60% 55%" : "14px");
+    } else {
+      frame.style.borderRadius = state.product==="card" ? "10px" : "4px";
+    }
+    var isDoubleCard = state.product==="card" && state.card.sides==="double";
+    $("sideToggle").className = "side-toggle" + (isDoubleCard ? " show" : "");
+    $("uploadBackBtn").className = "btn ghost" + (isDoubleCard ? "" : " hidden");
+    $("uploadFrontBtn").textContent = isDoubleCard ? "上傳正面圖" : "上傳圖檔";
+    $("sideFront").setAttribute("aria-pressed", state.viewing==="front");
+    $("sideBack").setAttribute("aria-pressed", state.viewing==="back");
+
+    var current = state.viewing==="back" ? state.imgBack : state.imgFront;
+    if(current){
+      imgEl.src = current.url;
+      imgEl.className = "";
+      $("frameEmpty").className = "empty hidden";
+      $("fitRow").className = "fit-row";
+      $("previewMeta").textContent = (state.viewing==="back" ? "背面・" : "") + current.name + "・" + current.w + "×" + current.h + "px・粉紅虛線內是安全範圍，文字請留在裡面";
+    } else {
+      imgEl.className = "hidden";
+      $("frameEmpty").className = "empty";
+      $("fitRow").className = "fit-row hidden";
+      $("previewMeta").textContent = "";
+    }
+    var hints = {
+      card:"建議 1087×661px 以上（300dpi），出血尺寸 92×56mm",
+      large:"建議 150dpi 以上，比例與成品寬高一致",
+      coaster:"建議 1200×1200px 以上正方形圖，主體放中間"
+    };
+    $("frameEmptyHint").textContent = hints[state.product];
+    $("uploadSub").textContent = state.product==="card" && state.card.sides==="double"
+      ? "正反面各上傳一張圖，預覽框可切換查看。沒有圖也可以先送出，之後用 LINE 傳。"
+      : "上傳後馬上套進成品框預覽，並自動檢查解析度與比例。沒有圖也可以先送出，之後用 LINE 傳。";
+    $("fitCover").setAttribute("aria-pressed", state.fit==="cover");
+    $("fitContain").setAttribute("aria-pressed", state.fit==="contain");
+  }
+
+  function renderChecks(){
+    var area = $("checkArea"), proc = $("procArea");
+    var chk = checkImage();
+    if(!chk){ area.innerHTML = ""; proc.innerHTML = ""; return; }
+    var icons = {pass:"✓", warn:"!", fail:"×"};
+    area.innerHTML = '<ul class="checks">' + chk.items.map(function(it){
+      return '<li class="'+it.level+'"><span class="dot">'+icons[it.level]+'</span><span><b>'+it.title+'</b>　'+esc(it.desc)+'</span></li>';
+    }).join("") + '</ul>';
+
+    if(chk.overall==="pass"){
+      proc.innerHTML = '<div class="banner ok">檔案通過檢查，免處理費，可以直接送出。</div>';
+      return;
+    }
+    var fee = findById(SERVICE_FEES, state.serviceId).fee;
+    var html = '<div class="banner attn"><b>這張圖直接印效果可能不好。</b>不用擔心，三種方式選一種就好：</div>'
+      + '<div class="proc-opts">'
+      + '<label class="checkline"><input type="radio" name="proc" value="self" aria-label="我自己換一張圖，免費" '+(state.procMode==="self"?"checked":"")+'>'
+      + '<span><b>我自己換一張圖（免費）</b><span>重新上傳解析度更高、比例符合的圖檔，系統會再檢查一次。</span></span></label>'
+      + '<label class="checkline"><input type="radio" name="proc" value="service" aria-label="交給你們代處理" '+(state.procMode==="service"?"checked":"")+'>'
+      + '<span><b>交給你們代處理（+' + money(fee) + ' 起）</b><span>我們幫你放大、裁切或重排，處理好會先傳預覽給你確認再印。</span></span></label>';
+    if(state.procMode==="service"){
+      html += '<div class="proc-sub">' + SERVICE_FEES.map(function(s){
+        return '<label class="checkline"><input type="radio" aria-label="' + s.name + '" name="service" value="'+s.id+'" '+(state.serviceId===s.id?"checked":"")+'>'
+          + '<span><b>'+s.name+'</b><span>+' + money(s.fee) + (s.suffix||"") + '</span></span></label>';
+      }).join("") + '</div>';
+    }
+    html += '<label class="checkline"><input type="radio" name="proc" value="asis" aria-label="照原檔直接印，免費" '+(state.procMode==="asis"?"checked":"")+'>'
+      + '<span><b>照原檔直接印（免費）</b><span>模糊、裁切等效果自行承擔，不退換。</span></span></label>';
+    if(state.procMode==="asis"){
+      html += '<label class="checkline" style="margin-left:34px"><input type="checkbox" id="consentBox" aria-label="我了解並同意照原檔印刷" '+(state.consent?"checked":"")+'>'
+        + '<span><b>我了解並同意照原檔印刷</b><span>成品模糊或裁切不完整，不要求重印或退款。</span></span></label>';
+    }
+    html += '</div>';
+    proc.innerHTML = html;
+
+    Array.prototype.forEach.call(proc.querySelectorAll('input[name="proc"]'), function(r){
+      r.addEventListener("change", function(){
+        state.procMode = r.value;
+        $("procErr").className = "err";
+        updateAll();
+      });
+    });
+    Array.prototype.forEach.call(proc.querySelectorAll('input[name="service"]'), function(r){
+      r.addEventListener("change", function(){ state.serviceId = r.value; updateAll(); });
+    });
+    var consent = $("consentBox");
+    if(consent) consent.addEventListener("change", function(){ state.consent = consent.checked; });
+  }
+
+  /* ---------- quote render ---------- */
+  function addonNames(){
+    var names = {
+      card:{round:"圓角", hole:"打洞"},
+      large:{trim:"裁切", hem:"包邊", eyelet:"打洞（雞眼）"},
+      coaster:{giftbox:"禮盒包裝", sleeve:"紙套包裝"}
+    };
+    return state[state.product].addons.map(function(id){return names[state.product][id];}).filter(Boolean);
+  }
+  function deliveryTime(){
+    if(state.product==="card") return "交期約 2 天（急件另計，先確認）";
+    if(state.product==="large") return "海報／大圖交期約 2 天";
+    return "交期於確認訂單時告知";
+  }
+  function renderQuote(){
+    var q = quote();
+    $("quoteSpec").textContent = q.info.spec;
+    var lines = '<div class="qline"><span>商品金額</span><span>' + money(q.goods + q.sideDiscount) + '</span></div>';
+    if(q.sideDiscount > 0){
+      lines += '<div class="qline"><span>單面優惠（每盒 −NT$10 × ' + state.card.boxes + ' 盒）</span><span>−' + money(q.sideDiscount) + '</span></div>';
+    }
+    if(q.fee > 0){
+      var svc = findById(SERVICE_FEES, state.serviceId);
+      lines += '<div class="qline"><span>檔案代處理（' + svc.name + '）</span><span>' + money(q.fee) + '</span></div>';
+    }
+    if(state.invoiceNeeded) lines += '<div class="qline"><span>營業稅 10%（含發票）</span><span>' + money(q.tax) + '</span></div>';
+    else lines += '<div class="qline"><span>發票</span><span>未含（需要另加 10%）</span></div>';
+    lines += '<div class="qline"><span>' + (q.ship.id==="pickup" ? "取貨・" : "運費・") + q.ship.name + '</span><span>' + (q.ship.fee===0 ? "免運" : money(q.ship.fee) + (q.ship.from ? " 起" : "")) + '</span></div>';
+    var addons = addonNames();
+    if(addons.length) lines += '<div class="qline"><span>加工需求：' + addons.join("、") + '</span><span>另行報價</span></div>';
+    $("quoteLines").innerHTML = lines;
+    $("quoteDelivery").textContent = deliveryTime() + "・收款：匯款（帳號不公開，下單後 LINE 傳）";
+    $("quoteTotal").textContent = money(q.total) + (q.ship.from ? " 起" : "");
+    $("quoteTotalLabel").textContent = (state.invoiceNeeded ? "總計（含稅・" : "總計（未含發票・") + (q.ship.id==="pickup" ? "面交免運）" : "含運費）");
+    $("quoteNote").textContent = (state.invoiceNeeded ? "含發票營業稅 10%。" : "未含發票，需要發票另加 10%。")
+      + (q.ship.id==="pickup"
+        ? "面交自取免運費，下單後用 LINE 約時間和地點；特殊加工（圓角、包邊等）另行報價。"
+        : "運費為參考價，實際以包裝尺寸與重量為準，差額確認訂單時先告知；特殊加工（圓角、包邊等）另行報價。");
+    $("barTotal").textContent = money(q.total) + (q.ship.from ? " 起" : "");
+    $("barSpec").textContent = q.info.spec + (state.invoiceNeeded ? "・含稅" : "・未含發票");
+  }
+
+  function updateAll(){
+    renderPreview();
+    renderChecks();
+    renderQuote();
+    updateSpecHints();
+  }
+
+  /* ---------- upload ---------- */
+  function handleFile(file, which){
+    if(!file) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var data = {url:url, name:file.name, w:img.naturalWidth, h:img.naturalHeight, sizeMB:file.size/1048576};
+      if(which==="back"){ state.imgBack = data; state.viewing = "back"; }
+      else { state.imgFront = data; state.viewing = "front"; state.procMode = null; state.consent = false; }
+      updateAll();
+    };
+    img.src = url;
+  }
+  $("uploadFrontBtn").addEventListener("click", function(){ $("fileFront").click(); });
+  $("uploadBackBtn").addEventListener("click", function(){ $("fileBack").click(); });
+  $("fileFront").addEventListener("change", function(e){ handleFile(e.target.files[0], "front"); e.target.value=""; });
+  $("fileBack").addEventListener("change", function(e){ handleFile(e.target.files[0], "back"); e.target.value=""; });
+  $("sideFront").addEventListener("click", function(){ state.viewing="front"; renderPreview(); });
+  $("sideBack").addEventListener("click", function(){ state.viewing="back"; renderPreview(); });
+  $("fitCover").addEventListener("click", function(){ state.fit="cover"; renderPreview(); });
+  $("fitContain").addEventListener("click", function(){ state.fit="contain"; renderPreview(); });
+
+  $("sampleBtn").addEventListener("click", function(){
+    var ratio = targetRatio();
+    var w = 1400, h = Math.round(w/ratio);
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var ctx = c.getContext("2d");
+    var grad = ctx.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,"#00a3d9"); grad.addColorStop(0.6,"#00729e"); grad.addColorStop(1,"#e6007e");
+    ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.beginPath(); ctx.arc(w*0.82, h*0.28, Math.min(w,h)*0.16, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 " + Math.round(Math.min(w,h)*0.13) + "px sans-serif";
+    ctx.fillText("範例設計稿", w*0.08, h*0.42);
+    ctx.font = "500 " + Math.round(Math.min(w,h)*0.055) + "px sans-serif";
+    ctx.fillText("SAMPLE DESIGN ・ 預覽示意", w*0.08, h*0.58);
+    ctx.fillStyle = "#f5c400";
+    ctx.fillRect(w*0.08, h*0.66, w*0.22, Math.max(8,h*0.02));
+    c.toBlob(function(blob){
+      if(!blob) return;
+      var url = URL.createObjectURL(blob);
+      state.imgFront = {url:url, name:"範例圖.png", w:w, h:h, sizeMB:blob.size/1048576};
+      state.viewing = "front"; state.procMode = null; state.consent = false;
+      updateAll();
+    }, "image/png");
+  });
+
+  /* ---------- invoice toggle ---------- */
+  function setInvoice(v){
+    state.invoice = v;
+    $("inv2").setAttribute("aria-pressed", v==="2");
+    $("inv3").setAttribute("aria-pressed", v==="3");
+    $("inv3Fields").className = v==="3" ? "" : "hidden";
+  }
+  $("inv2").addEventListener("click", function(){ setInvoice("2"); });
+  $("inv3").addEventListener("click", function(){ setInvoice("3"); });
+  function setInvoiceNeeded(v){
+    state.invoiceNeeded = v;
+    $("needInvoice").checked = v;
+    $("needInvoiceQuote").checked = v;
+    $("invTypeArea").className = v ? "" : "hidden";
+    if(!v) $("inv3Fields").className = "hidden";
+    else if(state.invoice==="3") $("inv3Fields").className = "";
+    renderProducts(); renderSpec(); updateAll();
+  }
+  $("fDelivery").addEventListener("change", function(){ state.shipping = this.value; updateAll(); });
+  $("needInvoice").addEventListener("change", function(){ setInvoiceNeeded(this.checked); });
+  $("needInvoiceQuote").addEventListener("change", function(){ setInvoiceNeeded(this.checked); });
+
+  /* ---------- submit ---------- */
+  var lastSummary = "";
+  $("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("formErr");
+    err.className = "err"; err.textContent = "";
+
+    var chk = checkImage();
+    if(chk && chk.overall!=="pass"){
+      if(!state.procMode){
+        $("procErr").className = "err show";
+        $("step3").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+      if(state.procMode==="asis" && !state.consent){
+        err.textContent = "選擇照原檔印刷，需要先勾選同意（在第 3 步）。";
+        err.className = "err show";
+        $("step3").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+    }
+    var name = $("fName").value.trim();
+    var phone = $("fPhone").value.trim();
+    if(!name){ err.textContent = "請填姓名。"; err.className="err show"; $("fName").focus(); return; }
+    if(phone.replace(/\D/g,"").length < 8){ err.textContent = "請填正確的手機號碼。"; err.className="err show"; $("fPhone").focus(); return; }
+    if(state.invoiceNeeded && state.invoice==="3"){
+      if(!/^\d{8}$/.test($("fTaxId").value.trim())){ err.textContent = "三聯式發票請填 8 碼統一編號。"; err.className="err show"; $("fTaxId").focus(); return; }
+      if(!$("fCompany").value.trim()){ err.textContent = "三聯式發票請填公司抬頭。"; err.className="err show"; $("fCompany").focus(); return; }
+    }
+
+    var q = quote();
+    var now = new Date();
+    var orderNo = "P" + now.getFullYear() + String(now.getMonth()+1).padStart(2,"0") + String(now.getDate()).padStart(2,"0")
+      + "-" + Math.floor(1000 + Math.random()*9000);
+    var fileLine;
+    if(!state.imgFront) fileLine = "圖檔：尚未上傳，之後以 LINE 傳送";
+    else if(chk && chk.overall==="pass") fileLine = "圖檔：" + state.imgFront.name + "（檢查通過）";
+    else if(state.procMode==="service") fileLine = "圖檔：" + state.imgFront.name + "（代處理：" + findById(SERVICE_FEES,state.serviceId).name + "）";
+    else if(state.procMode==="asis") fileLine = "圖檔：" + state.imgFront.name + "（照原檔印，已同意）";
+    else fileLine = "圖檔：" + state.imgFront.name + "（客戶將自行換檔）";
+    if(state.product==="card" && state.card.sides==="double")
+      fileLine += state.imgBack ? "；背面：" + state.imgBack.name : "；背面圖尚未上傳";
+
+    var lines = [
+      "【好印工作室訂單 " + orderNo + "】",
+      "商品：" + q.info.spec,
+      fileLine
+    ];
+    var addons = addonNames();
+    if(addons.length) lines.push("加工需求（另行報價）：" + addons.join("、"));
+    lines.push("商品金額：" + money(q.goods + q.sideDiscount));
+    if(q.sideDiscount>0) lines.push("單面優惠（每盒 −NT$10 × " + state.card.boxes + " 盒）：−" + money(q.sideDiscount));
+    if(q.fee>0) lines.push("檔案代處理：" + money(q.fee));
+    if(state.invoiceNeeded) lines.push("營業稅 10%：" + money(q.tax));
+    if(q.ship.id==="pickup") lines.push("取貨：面交自取，免運費（下單後 LINE 約時間地點）");
+    else lines.push("運費（" + q.ship.name + "）：" + money(q.ship.fee) + (q.ship.from ? " 起" : "") + "（參考價，實際以包裝尺寸與重量為準）");
+    lines.push("總計（" + (state.invoiceNeeded ? "含稅" : "未含發票") + (q.ship.id==="pickup" ? "・面交免運" : "・含運費") + "）：" + money(q.total) + (q.ship.from ? " 起" : ""));
+    lines.push("交期：" + deliveryTime());
+    lines.push("收款：匯款（帳號不公開在網站上，下單確認後用 LINE 傳帳號）");
+    lines.push("好印工作室 LINE ID：kidskiss1983（匯款後請回傳訂單編號與匯款後五碼對帳）");
+    lines.push("姓名：" + name + "／手機：" + phone);
+    if($("fLine").value.trim()) lines.push("LINE ID：" + $("fLine").value.trim());
+    lines.push("運送方式：" + q.ship.name);
+    lines.push(!state.invoiceNeeded
+      ? "發票：不需要"
+      : state.invoice==="3"
+        ? "發票：三聯式・統編 " + $("fTaxId").value.trim() + "・" + $("fCompany").value.trim()
+        : "發票：二聯式");
+    if($("fNotes").value.trim()) lines.push("備註：" + $("fNotes").value.trim());
+
+    lastSummary = lines.join("\n");
+    $("orderNo").textContent = "訂單編號 " + orderNo + "・這是雛形示範，尚未真的送出";
+    $("orderSummary").textContent = lastSummary;
+    $("sheetNext").textContent = q.ship.id==="pickup"
+      ? "下一步：請加 LINE（ID：kidskiss1983），傳訂單編號 " + orderNo + " 給我們確認檔案、交期、總金額與面交時間地點；匯款帳號不公開在網站上，確認後我們會用 LINE 傳給你，匯款後請回傳後五碼對帳，確認入帳後排入印刷。"
+      : "下一步：請加 LINE（ID：kidskiss1983），傳訂單編號 " + orderNo + " 給我們確認檔案、交期與總金額；匯款帳號不公開在網站上，確認後我們會用 LINE 傳給你，匯款後請回傳後五碼對帳，確認入帳後排入印刷。";
+    $("copyBtn").textContent = "複製訂單內容";
+    $("overlay").className = "overlay show";
+  });
+  $("closeSheet").addEventListener("click", function(){ $("overlay").className = "overlay"; });
+  $("overlay").addEventListener("click", function(e){ if(e.target === $("overlay")) $("overlay").className = "overlay"; });
+  $("copyBtn").addEventListener("click", function(){
+    function done(){ $("copyBtn").textContent = "已複製，貼到 LINE 即可"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = lastSummary; document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ $("copyBtn").textContent = "複製失敗，請長按摘要複製"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("copyLineId").addEventListener("click", function(){
+    var btn = $("copyLineId");
+    function done(){ btn.textContent = "已複製 kidskiss1983"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText("kidskiss1983").then(done, function(){ btn.textContent = "LINE ID：kidskiss1983"; });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = "kidskiss1983"; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent = "LINE ID：kidskiss1983"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  renderProducts();
+  renderSpec();
+  updateAll();
+})();
+</script>
+</body>
+</html>
