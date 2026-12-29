@@ -272,12 +272,13 @@
   <header class="hero">
     <p class="shop-name">好印工作室</p>
     <h1>手機上傳圖檔，<span class="hl">馬上看預覽與報價</span></h1>
-    <p>好印工作室提供名片、大圖輸出、客製杯墊線上接單。選好規格、上傳設計圖，系統先幫你檢查檔案能不能印；收款採匯款，匯款帳號不公開在網站上，下單後再用 LINE 傳給你；匯款後請回傳後五碼對帳，確認入帳後排入印刷。價格先不含發票，需要開再另加 10%。</p>
+    <p>好印工作室提供名片、大圖輸出、客製杯墊線上接單。選好規格、上傳設計圖，系統先幫你檢查檔案能不能印；收款採匯款，匯款帳號不公開在網站上，下單後再用 LINE 傳給你；匯款後請回傳後五碼對帳，確認入帳後排入印刷。本工作室僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。</p>
     <div class="hero-points">
       <span>名片 <b>2 盒起印・交期 2 天</b></span>
       <span>海報大圖 <b>交期 2 天</b></span>
       <span>急件 <b>另計，先確認</b></span>
       <span>收款 <b>匯款・帳號下單後 LINE 傳</b></span>
+      <span>收據 <b>免用統一發票收據</b></span>
       <span>檔案不合規 <b>可代處理</b></span>
       <a href="#lineContact">LINE ID <b>kidskiss1983</b></a>
     </div>
@@ -348,9 +349,8 @@
       <p class="quote-spec" id="quoteSpec"></p>
       <p class="quote-spec" id="quoteDelivery" style="margin-top:-8px"></p>
       <div id="quoteLines"></div>
-      <div class="qtotal"><span id="quoteTotalLabel">總計（未含發票）</span><b id="quoteTotal">NT$0</b></div>
-      <label class="checkline" style="margin-top:10px"><input type="checkbox" id="needInvoiceQuote" aria-label="需要發票，另加10%"><span><b>需要發票（另加 10%）</b><span>不勾選時報價未含發票稅金</span></span></label>
-      <p class="qnote" id="quoteNote">未含發票，需要發票另加 10%。運費為參考價，實際以包裝尺寸與重量為準；特殊加工（圓角、包邊等）另行確認後報價。</p>
+      <div class="qtotal"><span id="quoteTotalLabel">總計（含運費）</span><b id="quoteTotal">NT$0</b></div>
+      <p class="qnote" id="quoteNote">僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。運費為參考價，實際以包裝尺寸與重量為準；特殊加工（圓角、包邊等）另行確認後報價。</p>
     </aside>
 
     <!-- 4 聯絡送出 -->
@@ -385,26 +385,9 @@
             <p class="hint">運費為參考價，實際以包裝尺寸與重量為準，差額會在確認訂單時先告知。選面交自取不用先跑一趟，下單後我們用 LINE 跟你約時間和地點。</p>
           </div>
         </div>
-        <p class="field-label">發票</p>
-        <label class="checkline"><input type="checkbox" id="needInvoice" aria-label="需要發票，另加10%">
-          <span><b>需要發票（另加 10%）</b><span>勾選後總價加計 10% 營業稅，並選擇二聯或三聯</span></span></label>
-        <div id="invTypeArea" class="hidden" style="margin-top:14px">
-        <div class="seg" role="group" aria-label="發票種類">
-          <button type="button" id="inv2" aria-pressed="true">二聯式（個人）</button>
-          <button type="button" id="inv3" aria-pressed="false">三聯式（公司）</button>
-        </div>
-        </div>
-        <div id="inv3Fields" class="hidden" style="margin-top:14px">
-          <div class="row">
-            <div>
-              <label class="fl" for="fTaxId">統一編號 *</label>
-              <input type="text" id="fTaxId" inputmode="numeric" maxlength="8" placeholder="8 碼數字">
-            </div>
-            <div>
-              <label class="fl" for="fCompany">公司抬頭 *</label>
-              <input type="text" id="fCompany" placeholder="公司全名">
-            </div>
-          </div>
+        <p class="field-label">收據</p>
+        <div class="checkline" style="cursor:default">
+          <span><b>僅提供免用統一發票收據</b><span>不開立統一發票，報價不另加稅金；需要收據請在下方備註告知。</span></span>
         </div>
         <p class="field-label">備註</p>
         <textarea id="fNotes" placeholder="例：急件、背面也要印、顏色希望接近螢幕色…"></textarea>
@@ -460,6 +443,7 @@
             <li>下單後先確認檔案與總金額，再用 LINE 傳匯款帳號給你，不會直接扣款</li>
             <li>匯款後請加 LINE（ID：kidskiss1983）回傳訂單編號與匯款後五碼，方便對帳</li>
             <li>確認入帳後排入印刷並通知出貨</li>
+            <li>僅提供免用統一發票收據，不開立統一發票，報價不另加稅金</li>
           </ul>
         </div>
         <div class="cond">
@@ -538,8 +522,6 @@
 <script>
 (function(){
   "use strict";
-  var TAX = 1.10;                 /* 發票營業稅 */
-
   var CARD_PAPERS = [
     {id:"yiji",    name:"一級卡 250μm", minBoxes:3, baseCost:78,  note:"基本款，量大划算"},
     {id:"lanyi",   name:"萊妮卡",       minBoxes:2, baseCost:90,  note:"細緻紋路，質感佳"},
@@ -593,8 +575,7 @@
     large:{material:"canvas-low", w:90, h:60, qty:1, addons:[]},
     coaster:{type:"ceramic", qty:1, addons:[]},
     imgFront:null, imgBack:null, viewing:"front", fit:"cover",
-    procMode:null, serviceId:"crop", consent:false,
-    invoiceNeeded:false, invoice:"2", shipping:"store"
+    procMode:null, serviceId:"crop", consent:false, shipping:"store"
   };
 
   function $(id){return document.getElementById(id);}
@@ -644,17 +625,16 @@
     var profit = Math.max(rawProfit, minProfit);
     var fee = processingFee();
     var sideDiscount = (state.product==="card" && state.card.sides==="single") ? 10 * state.card.boxes : 0;
-    var untaxed = info.cost + profit + fee - sideDiscount;
+    var subtotal = info.cost + profit + fee - sideDiscount;
     var ship = findById(SHIPPING, state.shipping);
-    var taxed = Math.round(untaxed * (state.invoiceNeeded ? TAX : 1));
-    var total = taxed + ship.fee;
+    var total = Math.round(subtotal) + ship.fee;
     return {info:info, rate:rate, rawProfit:rawProfit, profit:profit, minProfit:minProfit, topped:profit>rawProfit,
-            fee:fee, sideDiscount:sideDiscount, untaxed:untaxed, tax:taxed-untaxed, total:total, ship:ship,
+            fee:fee, sideDiscount:sideDiscount, subtotal:subtotal, total:total, ship:ship,
             goods:info.cost+profit-sideDiscount};
   }
   function sellFrom(cost, productKey, discount){
     var profit = Math.max(cost * PRODUCTS[productKey].margin, PRODUCTS[productKey].minProfit);
-    return Math.round((cost + profit - (discount || 0)) * (state.invoiceNeeded ? TAX : 1));
+    return Math.round(cost + profit - (discount || 0));
   }
 
   /* ---------- product picker ---------- */
@@ -670,7 +650,7 @@
       html += '<button type="button" class="product" data-product="'+key+'" aria-pressed="'+(state.product===key)+'">'
         + '<span class="mock"><span class="'+p.mock+'"></span></span>'
         + '<h3>'+p.name+'</h3><p>'+p.tagline+'</p>'
-        + '<p class="from">'+money(fromPrices[key])+' <small>起（'+(state.invoiceNeeded?"含稅":"未含發票")+')</small></p></button>';
+        + '<p class="from">'+money(fromPrices[key])+' <small>起</small></p></button>';
     });
     $("productPicker").innerHTML = html;
     Array.prototype.forEach.call($("productPicker").querySelectorAll("[data-product]"), function(btn){
@@ -703,8 +683,7 @@
     $("specSub").textContent = PRODUCTS[state.product].specSub;
     var area = $("specArea"), html = "";
     if(state.product==="card"){
-      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
-      html += '<p class="field-label">紙材 <small>（價格為起印盒數售價，' + taxLabel + '）</small></p><div class="opts">';
+      html += '<p class="field-label">紙材 <small>（價格為起印盒數售價）</small></p><div class="opts">';
       CARD_PAPERS.forEach(function(p){
         var discount = state.card.sides==="single" ? 10 * p.minBoxes : 0;
         html += optBtn("paper", p.id, p.name,
@@ -721,10 +700,9 @@
         + '<p class="field-label">加工需求 <small>（另行報價，先勾選告知）</small></p>'
         + addonsHtml([{id:"round",name:"圓角",note:"四角導圓，不刮手"},{id:"hole",name:"打洞",note:"吊牌、掛卡用"}], state.card.addons);
     } else if(state.product==="large"){
-      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
-      html += '<p class="field-label">材質 <small>（價格為每才約價，' + taxLabel + '）</small></p><div class="opts">';
+      html += '<p class="field-label">材質 <small>（價格為每才約價）</small></p><div class="opts">';
       LARGE_MATERIALS.forEach(function(m){
-        var perCaiSell = Math.round(m.perCai * (1 + PRODUCTS.large.margin) * (state.invoiceNeeded ? TAX : 1));
+        var perCaiSell = Math.round(m.perCai * (1 + PRODUCTS.large.margin));
         html += optBtn("material", m.id, m.name,
           m.note + '<br><span class="price">約 ' + money(perCaiSell) + '／才</span>',
           state.large.material===m.id);
@@ -742,8 +720,7 @@
         + '<p class="field-label">後加工需求 <small>（另行報價，先勾選告知）</small></p>'
         + addonsHtml([{id:"trim",name:"裁切",note:"裁到成品尺寸"},{id:"hem",name:"包邊",note:"布條四邊車縫"},{id:"eyelet",name:"打洞（雞眼）",note:"方便綁繩懸掛"}], state.large.addons);
     } else {
-      var taxLabel = state.invoiceNeeded ? "含稅" : "未含發票";
-      html += '<p class="field-label">杯墊種類 <small>（價格為 1 個／1 組售價，' + taxLabel + '）</small></p><div class="opts">';
+      html += '<p class="field-label">杯墊種類 <small>（價格為 1 個／1 組售價）</small></p><div class="opts">';
       COASTER_TYPES.forEach(function(t){
         html += optBtn("coasterType", t.id, t.name,
           t.note + '<br><span class="price">' + money(sellFrom(t.unitCost,"coaster")) + '／' + t.unit + ' 起</span>',
@@ -994,21 +971,20 @@
       var svc = findById(SERVICE_FEES, state.serviceId);
       lines += '<div class="qline"><span>檔案代處理（' + svc.name + '）</span><span>' + money(q.fee) + '</span></div>';
     }
-    if(state.invoiceNeeded) lines += '<div class="qline"><span>營業稅 10%（含發票）</span><span>' + money(q.tax) + '</span></div>';
-    else lines += '<div class="qline"><span>發票</span><span>未含（需要另加 10%）</span></div>';
+    lines += '<div class="qline"><span>收據</span><span>免用統一發票收據・不另加稅</span></div>';
     lines += '<div class="qline"><span>' + (q.ship.id==="pickup" ? "取貨・" : "運費・") + q.ship.name + '</span><span>' + (q.ship.fee===0 ? "免運" : money(q.ship.fee) + (q.ship.from ? " 起" : "")) + '</span></div>';
     var addons = addonNames();
     if(addons.length) lines += '<div class="qline"><span>加工需求：' + addons.join("、") + '</span><span>另行報價</span></div>';
     $("quoteLines").innerHTML = lines;
     $("quoteDelivery").textContent = deliveryTime() + "・收款：匯款（帳號不公開，下單後 LINE 傳）";
     $("quoteTotal").textContent = money(q.total) + (q.ship.from ? " 起" : "");
-    $("quoteTotalLabel").textContent = (state.invoiceNeeded ? "總計（含稅・" : "總計（未含發票・") + (q.ship.id==="pickup" ? "面交免運）" : "含運費）");
-    $("quoteNote").textContent = (state.invoiceNeeded ? "含發票營業稅 10%。" : "未含發票，需要發票另加 10%。")
+    $("quoteTotalLabel").textContent = q.ship.id==="pickup" ? "總計（面交免運）" : "總計（含運費）";
+    $("quoteNote").textContent = "僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。"
       + (q.ship.id==="pickup"
         ? "面交自取免運費，下單後用 LINE 約時間和地點；特殊加工（圓角、包邊等）另行報價。"
         : "運費為參考價，實際以包裝尺寸與重量為準，差額確認訂單時先告知；特殊加工（圓角、包邊等）另行報價。");
     $("barTotal").textContent = money(q.total) + (q.ship.from ? " 起" : "");
-    $("barSpec").textContent = q.info.spec + (state.invoiceNeeded ? "・含稅" : "・未含發票");
+    $("barSpec").textContent = q.info.spec + "・免用統一發票收據";
   }
 
   function updateAll(){
@@ -1066,27 +1042,7 @@
     }, "image/png");
   });
 
-  /* ---------- invoice toggle ---------- */
-  function setInvoice(v){
-    state.invoice = v;
-    $("inv2").setAttribute("aria-pressed", v==="2");
-    $("inv3").setAttribute("aria-pressed", v==="3");
-    $("inv3Fields").className = v==="3" ? "" : "hidden";
-  }
-  $("inv2").addEventListener("click", function(){ setInvoice("2"); });
-  $("inv3").addEventListener("click", function(){ setInvoice("3"); });
-  function setInvoiceNeeded(v){
-    state.invoiceNeeded = v;
-    $("needInvoice").checked = v;
-    $("needInvoiceQuote").checked = v;
-    $("invTypeArea").className = v ? "" : "hidden";
-    if(!v) $("inv3Fields").className = "hidden";
-    else if(state.invoice==="3") $("inv3Fields").className = "";
-    renderProducts(); renderSpec(); updateAll();
-  }
   $("fDelivery").addEventListener("change", function(){ state.shipping = this.value; updateAll(); });
-  $("needInvoice").addEventListener("change", function(){ setInvoiceNeeded(this.checked); });
-  $("needInvoiceQuote").addEventListener("change", function(){ setInvoiceNeeded(this.checked); });
 
   /* ---------- submit ---------- */
   var lastSummary = "";
@@ -1113,10 +1069,6 @@
     var phone = $("fPhone").value.trim();
     if(!name){ err.textContent = "請填姓名。"; err.className="err show"; $("fName").focus(); return; }
     if(phone.replace(/\D/g,"").length < 8){ err.textContent = "請填正確的手機號碼。"; err.className="err show"; $("fPhone").focus(); return; }
-    if(state.invoiceNeeded && state.invoice==="3"){
-      if(!/^\d{8}$/.test($("fTaxId").value.trim())){ err.textContent = "三聯式發票請填 8 碼統一編號。"; err.className="err show"; $("fTaxId").focus(); return; }
-      if(!$("fCompany").value.trim()){ err.textContent = "三聯式發票請填公司抬頭。"; err.className="err show"; $("fCompany").focus(); return; }
-    }
 
     var q = quote();
     var now = new Date();
@@ -1141,21 +1093,16 @@
     lines.push("商品金額：" + money(q.goods + q.sideDiscount));
     if(q.sideDiscount>0) lines.push("單面優惠（每盒 −NT$10 × " + state.card.boxes + " 盒）：−" + money(q.sideDiscount));
     if(q.fee>0) lines.push("檔案代處理：" + money(q.fee));
-    if(state.invoiceNeeded) lines.push("營業稅 10%：" + money(q.tax));
     if(q.ship.id==="pickup") lines.push("取貨：面交自取，免運費（下單後 LINE 約時間地點）");
     else lines.push("運費（" + q.ship.name + "）：" + money(q.ship.fee) + (q.ship.from ? " 起" : "") + "（參考價，實際以包裝尺寸與重量為準）");
-    lines.push("總計（" + (state.invoiceNeeded ? "含稅" : "未含發票") + (q.ship.id==="pickup" ? "・面交免運" : "・含運費") + "）：" + money(q.total) + (q.ship.from ? " 起" : ""));
+    lines.push("總計（" + (q.ship.id==="pickup" ? "面交免運" : "含運費") + "・不另加稅）：" + money(q.total) + (q.ship.from ? " 起" : ""));
     lines.push("交期：" + deliveryTime());
     lines.push("收款：匯款（帳號不公開在網站上，下單確認後用 LINE 傳帳號）");
     lines.push("好印工作室 LINE ID：kidskiss1983（匯款後請回傳訂單編號與匯款後五碼對帳）");
     lines.push("姓名：" + name + "／手機：" + phone);
     if($("fLine").value.trim()) lines.push("LINE ID：" + $("fLine").value.trim());
     lines.push("運送方式：" + q.ship.name);
-    lines.push(!state.invoiceNeeded
-      ? "發票：不需要"
-      : state.invoice==="3"
-        ? "發票：三聯式・統編 " + $("fTaxId").value.trim() + "・" + $("fCompany").value.trim()
-        : "發票：二聯式");
+    lines.push("收據：免用統一發票收據（不開立統一發票）");
     if($("fNotes").value.trim()) lines.push("備註：" + $("fNotes").value.trim());
 
     lastSummary = lines.join("\n");
