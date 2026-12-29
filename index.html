@@ -421,11 +421,14 @@
           </ul>
         </div>
         <div class="cond">
-          <h3>客製杯墊</h3>
+          <h3>客製杯墊尺寸</h3>
           <ul>
-            <li>圖檔至少 1200×1200px（正方形）</li>
-            <li>圓形杯墊四角會被裁掉，主體放中間</li>
-            <li>重要文字距邊留安全距離</li>
+            <li>陶瓷圓形：直徑約 10.3cm，圖檔至少約 1220×1220px</li>
+            <li>硅藻土圓形：直徑約 10cm，圖檔至少約 1200×1200px</li>
+            <li>硅藻土方形：邊長約 10cm（約 10×10cm），圖檔至少約 1200×1200px</li>
+            <li>造型杯墊：最寬處約 10cm（約 10×10cm），圖檔至少約 1200×1200px</li>
+            <li>吸水紙圓形：直徑約 10cm（10×10cm），圖檔至少約 1200×1200px</li>
+            <li>以上為約值（300dpi 換算），實際以實品為準；圓形／造型四角會被裁掉，主體放中間，重要文字距邊留安全距離</li>
           </ul>
         </div>
         <div class="cond">
@@ -546,16 +549,16 @@
     {id:"water-pp",    name:"水性 PP",            perCai:21, note:"室內展示"}
   ];
   var COASTER_TYPES = [
-    {id:"ceramic",       name:"陶瓷杯墊",       unitCost:100, unit:"個", shape:"circle", note:"吸水、質感好"},
-    {id:"diatom-round",  name:"硅藻土圓形",     unitCost:120, unit:"個", shape:"circle", note:"強力吸水速乾"},
-    {id:"diatom-square", name:"硅藻土方形",     unitCost:120, unit:"個", shape:"square", note:"強力吸水速乾"},
-    {id:"shaped",        name:"造型杯墊",       unitCost:150, unit:"個", shape:"blob",   note:"特殊造型，吸睛"},
-    {id:"paper",         name:"吸水紙杯墊",     unitCost:190, unit:"組", shape:"square", note:"1 組 10 個，活動贈品"}
+    {id:"ceramic",       name:"陶瓷圓形",       unitCost:100, unit:"個", shape:"circle", sizeCm:10.3, sizeLabel:"直徑約 10.3cm", px:1220, note:"吸水、質感好"},
+    {id:"diatom-round",  name:"硅藻土圓形",     unitCost:120, unit:"個", shape:"circle", sizeCm:10,   sizeLabel:"直徑約 10cm",   px:1200, note:"強力吸水速乾"},
+    {id:"diatom-square", name:"硅藻土方形",     unitCost:120, unit:"個", shape:"square", sizeCm:10,   sizeLabel:"邊長約 10cm（約 10×10cm）", px:1200, note:"強力吸水速乾"},
+    {id:"shaped",        name:"造型杯墊",       unitCost:150, unit:"個", shape:"blob",   sizeCm:10,   sizeLabel:"最寬處約 10cm（約 10×10cm）", px:1200, note:"特殊造型，吸睛"},
+    {id:"paper",         name:"吸水紙圓形",     unitCost:190, unit:"組", shape:"circle", sizeCm:10,   sizeLabel:"直徑約 10cm（10×10cm）", px:1200, note:"1 組 10 個，活動贈品"}
   ];
   var PRODUCTS = {
     card:    {name:"名片",     margin:0.30, minProfit:50, mock:"mock-card",    tagline:"成品 90×54・出血 92×56mm", specSub:"名片成品 90×54mm、出血尺寸 92×56mm，2 盒起印（一級卡 3 盒起），1 盒 100 張。交期約 2 天，急件另計（送出後先確認）。選紙材、單雙面與盒數，價格即時更新。"},
     large:   {name:"大圖輸出", margin:0.30, minProfit:100, mock:"mock-poster",  tagline:"海報・布條・背板",     specSub:"海報與大圖交期約 2 天。依面積計價：1 才約 30×30cm，不足 1 才以 1 才計，每件最低消費 NT$200。"},
-    coaster: {name:"客製杯墊", margin:0.50, minProfit:100, mock:"mock-coaster", tagline:"陶瓷・硅藻土・造型",   specSub:"把照片或 Logo 印上杯墊，1 個就能做，送禮、店家周邊都適合。"}
+    coaster: {name:"客製杯墊", margin:0.50, minProfit:100, mock:"mock-coaster", tagline:"約 10–10.3cm・多款可選", specSub:"把照片或 Logo 印上杯墊，1 個就能做，送禮、店家周邊都適合。尺寸：陶瓷圓形直徑約 10.3cm、硅藻土圓形直徑約 10cm、硅藻土方形邊長約 10cm、造型最寬處約 10cm、吸水紙圓形直徑約 10cm（10×10cm）（尺寸為約值，以實品為準）。"}
   };
   var SHIPPING = [
     {id:"store",    name:"店到店取貨（7-11／全家）", fee:60,  from:false},
@@ -607,7 +610,7 @@
     var t = findById(COASTER_TYPES, state.coaster.type);
     return {
       cost: t.unitCost * state.coaster.qty,
-      spec: "客製杯墊・" + t.name + " × " + state.coaster.qty + " " + t.unit + (t.id==="paper" ? "（共 " + (state.coaster.qty*10) + " 個）" : "")
+      spec: "客製杯墊・" + t.name + "（" + t.sizeLabel + "）× " + state.coaster.qty + " " + t.unit + (t.id==="paper" ? "（共 " + (state.coaster.qty*10) + " 個）" : "")
     };
   }
   function processingFee(){
@@ -720,14 +723,15 @@
         + '<p class="field-label">後加工需求 <small>（另行報價，先勾選告知）</small></p>'
         + addonsHtml([{id:"trim",name:"裁切",note:"裁到成品尺寸"},{id:"hem",name:"包邊",note:"布條四邊車縫"},{id:"eyelet",name:"打洞（雞眼）",note:"方便綁繩懸掛"}], state.large.addons);
     } else {
-      html += '<p class="field-label">杯墊種類 <small>（價格為 1 個／1 組售價）</small></p><div class="opts">';
+      html += '<p class="field-label">杯墊種類 <small>（價格為 1 個／1 組售價，尺寸為約值）</small></p><div class="opts">';
       COASTER_TYPES.forEach(function(t){
         html += optBtn("coasterType", t.id, t.name,
-          t.note + '<br><span class="price">' + money(sellFrom(t.unitCost,"coaster")) + '／' + t.unit + ' 起</span>',
+          '<b>' + t.sizeLabel + '</b>・' + t.note + '<br>建議圖檔至少約 ' + t.px + '×' + t.px + 'px<br><span class="price">' + money(sellFrom(t.unitCost,"coaster")) + '／' + t.unit + ' 起</span>',
           state.coaster.type===t.id);
       });
+      var selCoaster = findById(COASTER_TYPES, state.coaster.type);
       html += '</div><p class="field-label">數量</p>' + stepperHtml("coasterQty", state.coaster.qty, "數量")
-        + '<p class="hint">數量越多，平均單價越划算，總價會即時更新。</p>'
+        + '<p class="hint">已選：' + selCoaster.name + '，' + selCoaster.sizeLabel + '；建議上傳至少約 ' + selCoaster.px + '×' + selCoaster.px + 'px 正方形圖（300dpi）。數量越多，平均單價越划算，總價會即時更新。</p>'
         + '<p class="field-label">包裝需求 <small>（另行報價，先勾選告知）</small></p>'
         + addonsHtml([{id:"giftbox",name:"禮盒包裝",note:"送禮用，含緞帶"},{id:"sleeve",name:"紙套包裝",note:"店家販售、贈品"}], state.coaster.addons);
     }
@@ -815,12 +819,13 @@
   function targetRatio(){
     if(state.product==="card") return 92/56;
     if(state.product==="large") return state.large.w/state.large.h;
-    return 1;
+    var ct = findById(COASTER_TYPES, state.coaster.type);
+    return ct.sizeCm/ct.sizeCm;
   }
   function printWidthCm(){
     if(state.product==="card") return 9.2;
     if(state.product==="large") return state.large.w;
-    return 10;
+    return findById(COASTER_TYPES, state.coaster.type).sizeCm;
   }
   function dpiThresholds(){
     if(state.product==="large") return {pass:150, warn:72, label:"150dpi"};
@@ -859,9 +864,12 @@
     frame.style.aspectRatio = ratio + " / 1";
     frame.className = "frame" + (state.product==="coaster" ? " coaster" : "") + (state.fit==="contain" ? " contain" : "");
     if(state.product==="coaster"){
-      var shape = findById(COASTER_TYPES, state.coaster.type).shape;
+      var ct2 = findById(COASTER_TYPES, state.coaster.type);
+      frame.style.maxWidth = Math.round(ct2.sizeCm * 29) + "px";
+      var shape = ct2.shape;
       frame.style.borderRadius = shape==="circle" ? "50%" : (shape==="blob" ? "38% 62% 55% 45% / 45% 40% 60% 55%" : "14px");
     } else {
+      frame.style.maxWidth = "";
       frame.style.borderRadius = state.product==="card" ? "10px" : "4px";
     }
     var isDoubleCard = state.product==="card" && state.card.sides==="double";
@@ -877,7 +885,12 @@
       imgEl.className = "";
       $("frameEmpty").className = "empty hidden";
       $("fitRow").className = "fit-row";
-      $("previewMeta").textContent = (state.viewing==="back" ? "背面・" : "") + current.name + "・" + current.w + "×" + current.h + "px・粉紅虛線內是安全範圍，文字請留在裡面";
+      var sizePrefix = "";
+      if(state.product==="coaster"){
+        var ct3 = findById(COASTER_TYPES, state.coaster.type);
+        sizePrefix = ct3.name + "・" + ct3.sizeLabel + "・";
+      }
+      $("previewMeta").textContent = sizePrefix + (state.viewing==="back" ? "背面・" : "") + current.name + "・" + current.w + "×" + current.h + "px・粉紅虛線內是安全範圍，文字請留在裡面";
     } else {
       imgEl.className = "hidden";
       $("frameEmpty").className = "empty";
@@ -887,8 +900,15 @@
     var hints = {
       card:"建議 1087×661px 以上（300dpi），出血尺寸 92×56mm",
       large:"建議 150dpi 以上，比例與成品寬高一致",
-      coaster:"建議 1200×1200px 以上正方形圖，主體放中間"
+      coaster:""
     };
+    if(state.product==="coaster"){
+      var ct4 = findById(COASTER_TYPES, state.coaster.type);
+      hints.coaster = ct4.name + "・" + ct4.sizeLabel + "，建議圖檔至少約 " + ct4.px + "×" + ct4.px + "px（300dpi）正方形圖，主體放中間";
+      if(!current){
+        $("previewMeta").textContent = ct4.name + "・" + ct4.sizeLabel + "・建議圖檔至少約 " + ct4.px + "×" + ct4.px + "px";
+      }
+    }
     $("frameEmptyHint").textContent = hints[state.product];
     $("uploadSub").textContent = state.product==="card" && state.card.sides==="double"
       ? "正反面各上傳一張圖，預覽框可切換查看。沒有圖也可以先送出，之後用 LINE 傳。"
