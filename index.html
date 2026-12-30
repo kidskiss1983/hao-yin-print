@@ -38,12 +38,25 @@
   .cmyk span{flex:1}
   .cmyk .c{background:#00a3d9}.cmyk .m{background:#e6007e}.cmyk .y{background:#f5c400}.cmyk .k{background:#17212b}
   .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-  header.hero{padding:30px 0 8px}
-  .shop-name{font-size:15px;font-weight:900;letter-spacing:.35em;color:var(--magenta);margin:0 0 8px}
-  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.18;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+  header.hero{padding:36px 0 10px}
+  .shop-name{font-size:14px;font-weight:900;letter-spacing:.35em;color:var(--magenta);margin:0 0 10px}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.18;margin:0 0 12px;font-weight:900;letter-spacing:.01em}
   .hero h1 .hl{color:var(--cyan-dark)}
-  .hero p{margin:0;color:var(--muted);font-size:16px;max-width:640px}
-  .hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero-lead{margin:0;color:var(--muted);font-size:17px;line-height:1.7;max-width:640px}
+  .hero-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+  .info-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px}
+  .info-card h2{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14px;font-weight:900;letter-spacing:.06em}
+  .info-card h2::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+  .info-card.pay h2::before{background:var(--cyan)}
+  .info-card.receipt h2::before{background:var(--magenta)}
+  .info-card.area h2::before{background:var(--yellow)}
+  .info-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+  @media (max-width:720px){
+    header.hero{padding-top:26px}
+    .hero-info{grid-template-columns:1fr;gap:8px;margin-top:18px}
+    .info-card{padding:12px 14px 13px}
+  }
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .hero-points span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
   .hero-points b{color:var(--magenta)}
   nav.steps{display:flex;gap:6px;margin:22px 0 4px;overflow:hidden}
@@ -272,13 +285,25 @@
   <header class="hero">
     <p class="shop-name">好印工作室</p>
     <h1>手機上傳圖檔，<span class="hl">馬上看預覽與報價</span></h1>
-    <p>好印工作室提供名片、大圖輸出、客製杯墊線上接單。選好規格、上傳設計圖，系統先幫你檢查檔案能不能印；收款採匯款，匯款帳號不公開在網站上，下單後再用 LINE 官方帳號傳給你；匯款後請回傳後五碼對帳，確認入帳後排入印刷。本工作室僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。</p>
+    <p class="hero-lead">名片、大圖輸出、客製杯墊線上接單——選好規格、上傳設計圖，馬上預覽、報價，並檢查檔案能不能印。</p>
+    <div class="hero-info">
+      <div class="info-card pay">
+        <h2>收款・匯款</h2>
+        <p>匯款帳號不公開在網站上，下單確認後用 LINE 官方帳號傳給你；匯款後回傳後五碼對帳，確認入帳後排入印刷。</p>
+      </div>
+      <div class="info-card receipt">
+        <h2>收據</h2>
+        <p>僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。</p>
+      </div>
+      <div class="info-card area">
+        <h2>服務區域</h2>
+        <p>基隆暖暖、新北板橋／中和、台北中正可面交自取（LINE 約時間地點），其他地區寄送。</p>
+      </div>
+    </div>
     <div class="hero-points">
       <span>名片 <b>2 盒起印・交期 2 天</b></span>
       <span>海報大圖 <b>交期 2 天</b></span>
       <span>急件 <b>另計，先確認</b></span>
-      <span>收款 <b>匯款・帳號下單後 LINE 官方帳號傳</b></span>
-      <span>收據 <b>免用統一發票收據</b></span>
       <span>檔案不合規 <b>可代處理</b></span>
       <a href="#lineContact">LINE 官方帳號 <b>@742upbob</b></a>
     </div>
@@ -380,9 +405,9 @@
               <option value="store" selected>店到店取貨（7-11／全家）＋NT$60</option>
               <option value="blackcat">黑貓宅急便 ＋NT$130 起</option>
               <option value="dayuan">大榮貨運 ＋NT$180 起</option>
-              <option value="pickup">面交自取（下單後 LINE 官方帳號約時間地點）＋NT$0</option>
+              <option value="pickup">面交自取（基隆暖暖／新北板橋／中和／台北中正，LINE 約時間地點）＋NT$0</option>
             </select>
-            <p class="hint">運費為參考價，實際以包裝尺寸與重量為準，差額會在確認訂單時先告知。選面交自取不用先跑一趟，下單後我們用 LINE 官方帳號跟你約時間和地點。</p>
+            <p class="hint">運費為參考價，實際以包裝尺寸與重量為準，差額會在確認訂單時先告知。基隆暖暖、新北板橋／中和、台北中正可面交自取，下單後我們用 LINE 官方帳號跟你約時間和地點，不用先跑一趟；其他地區請選寄送。</p>
           </div>
         </div>
         <p class="field-label">收據</p>
@@ -449,12 +474,20 @@
           </ul>
         </div>
         <div class="cond">
+          <h3>服務區域</h3>
+          <ul>
+            <li>基隆暖暖、新北板橋／中和、台北中正可面交自取（LINE 約時間地點）</li>
+            <li>其他地區寄送（店到店／黑貓／大榮）</li>
+            <li>面交自取免運費</li>
+          </ul>
+        </div>
+        <div class="cond">
           <h3>運費參考</h3>
           <ul>
             <li>店到店（7-11／全家）NT$60</li>
             <li>黑貓宅急便 NT$130 起</li>
             <li>大榮貨運 NT$180 起，適合超長海報</li>
-            <li>面交自取免運費：下單後 LINE 官方帳號約時間地點</li>
+            <li>面交自取免運費：基隆暖暖、新北板橋／中和、台北中正，LINE 約時間地點</li>
             <li>運費實際以包裝尺寸與重量為準</li>
           </ul>
         </div>
@@ -487,7 +520,7 @@
     </a>
   </section>
 
-  <footer>好印工作室・名片／大圖輸出／客製杯墊・LINE 官方帳號 <a href="https://line.me/R/ti/p/@742upbob" target="_blank" rel="noopener">@742upbob</a><br>價格為估價，正式接單前以確認後的報價為準；運費為參考價，實際以包裝尺寸與重量為準</footer>
+  <footer>好印工作室・名片／大圖輸出／客製杯墊・基隆暖暖、新北板橋／中和、台北中正可面交自取，其他地區寄送・LINE 官方帳號 <a href="https://line.me/R/ti/p/@742upbob" target="_blank" rel="noopener">@742upbob</a><br>價格為估價，正式接單前以確認後的報價為準；運費為參考價，實際以包裝尺寸與重量為準</footer>
 </div>
 
 <div class="bottombar">
@@ -562,7 +595,7 @@
     {id:"store",    name:"店到店取貨（7-11／全家）", fee:60,  from:false},
     {id:"blackcat", name:"黑貓宅急便",               fee:130, from:true},
     {id:"dayuan",   name:"大榮貨運",                 fee:180, from:true},
-    {id:"pickup",   name:"面交自取（下單後 LINE 官方帳號約時間地點）", fee:0,   from:false}
+    {id:"pickup",   name:"面交自取（基隆暖暖／新北板橋／中和／台北中正，LINE 約時間地點）", fee:0,   from:false}
   ];
   var SERVICE_FEES = [
     {id:"crop",   name:"簡單放大／裁切／補出血", fee:200},
@@ -999,7 +1032,7 @@
     $("quoteTotalLabel").textContent = q.ship.id==="pickup" ? "總計（面交免運）" : "總計（含運費）";
     $("quoteNote").textContent = "僅提供免用統一發票收據，不開立統一發票，報價不另加稅金。"
       + (q.ship.id==="pickup"
-        ? "面交自取免運費，下單後用 LINE 官方帳號約時間和地點；特殊加工（圓角、包邊等）另行報價。"
+        ? "面交自取免運費（基隆暖暖、新北板橋／中和、台北中正），下單後用 LINE 官方帳號約時間和地點；特殊加工（圓角、包邊等）另行報價。"
         : "運費為參考價，實際以包裝尺寸與重量為準，差額確認訂單時先告知；特殊加工（圓角、包邊等）另行報價。");
     $("barTotal").textContent = money(q.total) + (q.ship.from ? " 起" : "");
     $("barSpec").textContent = q.info.spec + "・免用統一發票收據";
@@ -1111,7 +1144,7 @@
     lines.push("商品金額：" + money(q.goods + q.sideDiscount));
     if(q.sideDiscount>0) lines.push("單面優惠（每盒 −NT$10 × " + state.card.boxes + " 盒）：−" + money(q.sideDiscount));
     if(q.fee>0) lines.push("檔案代處理：" + money(q.fee));
-    if(q.ship.id==="pickup") lines.push("取貨：面交自取，免運費（下單後 LINE 官方帳號約時間地點）");
+    if(q.ship.id==="pickup") lines.push("取貨：面交自取，免運費（基隆暖暖／新北板橋／中和／台北中正，LINE 約時間地點）");
     else lines.push("運費（" + q.ship.name + "）：" + money(q.ship.fee) + (q.ship.from ? " 起" : "") + "（參考價，實際以包裝尺寸與重量為準）");
     lines.push("總計（" + (q.ship.id==="pickup" ? "面交免運" : "含運費") + "・不另加稅）：" + money(q.total) + (q.ship.from ? " 起" : ""));
     lines.push("交期：" + deliveryTime());
